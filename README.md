@@ -2,7 +2,7 @@
 
 Casebook is a map of crime in the City of London, then and now. It puts trials from the Old Bailey Proceedings (1674–1913) on the streets where they happened, next to today's police.uk crime counts for the same streets.
 
-**Live app:** https://feat-data-next15.d2wt4ovblqt590.amplifyapp.com/
+**Live app:** https://main.d2wt4ovblqt590.amplifyapp.com/
 
 Built for the Kiroween 2026 hackathon (Resurrection category): it brings centuries-old court records back onto a modern map.
 
