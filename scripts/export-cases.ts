@@ -6,11 +6,10 @@
  * Sections:
  *   policeuk   every raw police.uk crime in data/raw, de-duplicated by crime id
  *   historic   Old Bailey cases (mock data until that ETL exists)
- *   recent     recent concluded court cases (mock data)
  */
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { MOCK_HISTORICAL_CASES, MOCK_RECENT_CASES } from "../src/lib/mock-data";
+import { MOCK_HISTORICAL_CASES } from "../src/lib/mock-data";
 
 const RAW = "data/raw/policeuk/crimes";
 const OUT = "data/exports/cases.json";
@@ -69,19 +68,16 @@ const out = {
   licence: {
     policeuk: "Open Government Licence v3.0. Source: data.police.uk",
     historic: "Mock data (Old Bailey ETL not built yet)",
-    recent: "Mock data",
   },
   counts: {
     policeuk: policeuk.length,
     policeuk_raw_records_seen: seen,
     historic: MOCK_HISTORICAL_CASES.length,
-    recent: MOCK_RECENT_CASES.length,
   },
   policeuk,
   historic: MOCK_HISTORICAL_CASES,
-  recent: MOCK_RECENT_CASES,
 };
 
 mkdirSync("data/exports", { recursive: true });
 writeFileSync(OUT, JSON.stringify(out, null, 2));
-console.log(`✓ ${OUT}: ${policeuk.length} police.uk crimes (${seen - policeuk.length} duplicates dropped), ${MOCK_HISTORICAL_CASES.length} historic, ${MOCK_RECENT_CASES.length} recent`);
+console.log(`✓ ${OUT}: ${policeuk.length} police.uk crimes (${seen - policeuk.length} duplicates dropped), ${MOCK_HISTORICAL_CASES.length} historic`);

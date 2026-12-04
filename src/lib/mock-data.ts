@@ -365,27 +365,6 @@ export interface RecentConcludedCase {
   distance_label: string;
 }
 
-export const MOCK_RECENT_CASES: RecentConcludedCase[] = [
-  {
-    id: "rc-2020-ewca-crim-000",
-    title: "R v. Doe (2019)",
-    year: 2019,
-    verdict: "Convicted",
-    appeal_status: "No appeal pending",
-    concluded: "Concluded Jun 2020",
-    finding:
-      "The defendant was convicted of manslaughter after an incident on the riverside towpath. The Court of Appeal upheld the sentence. No further appeal is pending.",
-    area: "riverside towpath near Blackfriars Bridge",
-    match: "medium",
-    source_name: "Find Case Law · The National Archives",
-    source_ref: "[2020] EWCA Crim 000",
-    source_url: "https://caselaw.nationalarchives.gov.uk/ewca/crim/2020/000",
-    lat: 51.5113,
-    lon: -0.1045,
-    distance_label: "0.4 mi",
-  },
-];
-
 // ── Then & Now (Fleet Street) ─────────────────────────────────────────────────
 
 export const MOCK_DECADES: { label: string; count: number }[] = [
