@@ -1,10 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Clock, Landmark, MapPin, Navigation, Scale, ShieldAlert } from "lucide-react";
+import { Clock, Landmark, MapPin, Navigation, Scale } from "lucide-react";
 import type { HistoricalCase, RecentAreaCount } from "@/lib/mock-data";
 import { CrimeIcon } from "@/lib/crime-icons";
 import { monthLabel } from "@/lib/area-stats";
+import { HistoricThemeWrapper } from "@/components/HistoricThemeWrapper";
+import { ConfidenceBadge } from "@/components/ConfidenceBadge";
+import { ContentNote } from "@/components/ui";
 
 /**
  * Small preview cards shown inside Leaflet popups when a map point is tapped
@@ -39,7 +42,7 @@ export function HistoricPopup({ c, distance }: { c: HistoricalCase; distance: st
   const muted = "var(--cb-muted)";
 
   return (
-    <div className="w-[300px]">
+    <HistoricThemeWrapper className="w-[300px]">
       <div className="flex items-start gap-3 pr-5">
         <span
           className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
@@ -92,17 +95,24 @@ export function HistoricPopup({ c, distance }: { c: HistoricalCase; distance: st
         >
           {c.offence_category}
         </span>
-        {c.is_violent && (
-          <span
-            className="cb-mono inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.1em]"
-            style={{ background: "var(--cb-stone)", color: "var(--cb-text)" }}
-          >
-            <ShieldAlert className="h-3 w-3" aria-hidden="true" />
-            Content note: violence
-          </span>
-        )}
       </div>
-    </div>
+
+      {c.is_violent && (
+        <div className="mt-3">
+          <ContentNote />
+        </div>
+      )}
+
+      <div className="mt-3 space-y-1">
+        <ConfidenceBadge confidence={c.geocode_confidence} />
+        <p className="cb-mono text-[11px]" style={{ color: muted }}>
+          Source:{" "}
+          <a href={c.source_url} target="_blank" rel="noreferrer" className="underline">
+            Old Bailey Online, {ref.toLowerCase()}
+          </a>
+        </p>
+      </div>
+    </HistoricThemeWrapper>
   );
 }
 

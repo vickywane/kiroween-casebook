@@ -44,9 +44,54 @@ test("a charge without a verdict is skipped, never published", () => {
   assert.equal(skipped["charge without offence or verdict"], 1);
 });
 
-test("sexual offences are left out", () => {
+test("sexual offences are kept", () => {
   const xml = trial("guilty", "GUILTY").replace('value="theft"', 'value="sexual"');
-  const { charges, skipped } = parseSession(xml);
+  const { charges } = parseSession(xml);
+  assert.equal(charges.length, 1);
+});
+
+test("the full proceedings are kept, nothing shortened", () => {
+  const long = "The witness said a great deal. ".repeat(400).trim();
+  const { trials, charges } = parseSession(trial("guilty", "GUILTY", `<p>${long}</p>`));
+  assert.equal(trials.length, 1);
+  const t = trials[0];
+  assert.equal(t.trial_id, "t17800628-1");
+  assert.equal(t.paragraphs.length, 4);
+  assert.equal(t.paragraphs[3], long);
+  assert.ok(!t.paragraphs.some((p) => p.endsWith("…")));
+  assert.ok(t.word_count > 2400);
+  // the charge keeps the whole verdict and offence wording
+  assert.equal(charges[0].verdict_text, "GUILTY");
+  assert.ok(charges[0].offence_text.includes("robbing Sir Jane Doe on the highway"));
+});
+
+test("a trial has a case name, people and places", () => {
+  const { trials } = parseSession(trial("guilty", "GUILTY"));
+  const t = trials[0];
+  assert.equal(t.case_name, "John Smith: highway robbery, 28 June 1780");
+  assert.deepEqual(t.people.map((p) => [p.role, p.name]), [["defendant", "John Smith"]]);
+  assert.deepEqual(t.places, [{ name: "Fleet-street", type: "crimeLocation" }]);
+});
+
+test("an acquitted defendant is not named in the case name or people list", () => {
+  const { trials } = parseSession(trial("notGuilty", "NOT GUILTY"));
+  const t = trials[0];
+  assert.equal(t.case_name, "Highway robbery, 28 June 1780");
+  assert.equal(t.people[0].role, "defendant");
+  assert.equal(t.people[0].name, null);
+});
+
+test("a trial without charge markup still keeps its proceedings", () => {
+  const xml = trial("guilty", "GUILTY").replace(/<join result="criminalCharge"[^>]*\/>/, "");
+  const { charges, trials, skipped } = parseSession(xml);
   assert.equal(charges.length, 0);
-  assert.equal(skipped["sensitive offence left out"], 1);
+  assert.equal(trials.length, 1);
+  assert.equal(skipped["no criminalCharge join"], 1);
+});
+
+test("later defendant ids (def1-148-18800112) are still linked to their charge", () => {
+  const xml = trial("guilty", "GUILTY").replaceAll("t17800628-1-defend1", "def1-1-17800628");
+  const { charges, trials } = parseSession(xml);
+  assert.equal(charges[0].defendant_name, "John Smith");
+  assert.equal(trials[0].case_name, "John Smith: highway robbery, 28 June 1780");
 });

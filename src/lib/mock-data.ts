@@ -18,8 +18,17 @@ export interface HistoricalCase {
   geocode_confidence: GeocodeConfidence;
   summary: string;
   source_url: string;
-  testimony_excerpt: string;
+  /** Mock cases only. Real cases load the full transcript by trial_id. */
+  testimony_excerpt?: string;
   is_violent: boolean;
+  /** Old Bailey trial id; the case panel loads the full proceedings with it. */
+  trial_id?: string;
+  /** e.g. "John Bryant, Jonathan Darlington: grand larceny, 14 January 1784" */
+  case_name?: string;
+  /** The verdict exactly as the court recorded it. */
+  verdict_text?: string;
+  /** Facts about the defendant on this charge, e.g. "aged 23, labourer". */
+  defendant_details?: string;
   /** Display fields used by the case-file panel (optional on older mocks). */
   ref?: string;
   title?: string;

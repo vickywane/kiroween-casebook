@@ -15,6 +15,10 @@ function basis(c: AreaCase): string {
   if (c.geocode_source === "policeuk") {
     return `“${c.location_raw}” is named in the transcript and matched to the street of the same name in today’s City of London police records.`;
   }
+  if (c.geocode_source === "text") {
+    const where = c.geocode_confidence === "street" ? "a street" : "an area";
+    return `This trial's record marks no place, so “${c.location_raw}” was read from the wording of the charge and matched to ${where} on OpenStreetMap (${c.location_label}). It names a street or parish, not a door.`;
+  }
   const how =
     c.geocode_confidence === "exact"
       ? "a named place"
@@ -28,13 +32,25 @@ function outcome(c: AreaCase): string {
   return c.punishment ? `${c.verdict}. ${cap(c.punishment)}.` : `${c.verdict}.`;
 }
 
+/** "aged 23, labourer, male" from whatever the record gives. */
+function defendantDetails(c: AreaCase): string | undefined {
+  const bits = [
+    c.defendant_age ? `aged ${c.defendant_age}` : null,
+    c.defendant_occupation,
+    c.defendant_gender,
+  ].filter(Boolean);
+  return bits.length ? bits.join(", ") : undefined;
+}
+
 /** Map one API case onto the shape the case panels already use. */
 export function toHistoricalCase(c: AreaCase, samePlace = 0): HistoricalCase {
   const date = dateLabel(c.date);
   const sub = cap(c.offence_sub);
+  const verdictDetail = c.verdict_text && c.verdict_text.toLowerCase() !== c.verdict.toLowerCase() ? c.verdict_text : undefined;
   const timeline = [
+    ...(c.crime_date ? [{ date: c.crime_date, title: "Offence committed", detail: cap(c.offence_sub) }] : []),
     { date, title: "Tried at the Old Bailey" },
-    { date, title: `Verdict: ${c.verdict.toLowerCase()}` },
+    { date, title: `Verdict: ${c.verdict.toLowerCase()}`, detail: verdictDetail },
     ...(c.punishment ? [{ date, title: "Sentence", detail: cap(c.punishment) }] : []),
   ];
   return {
@@ -50,8 +66,11 @@ export function toHistoricalCase(c: AreaCase, samePlace = 0): HistoricalCase {
     geocode_confidence: c.geocode_confidence,
     summary: samePlace > 0 ? `${c.summary} (${samePlace} other ${samePlace === 1 ? "trial was" : "trials were"} placed at this spot.)` : c.summary,
     source_url: c.source_url,
-    testimony_excerpt: c.testimony_excerpt,
     is_violent: c.is_violent,
+    trial_id: c.trial_id,
+    case_name: c.case_name,
+    verdict_text: c.verdict_text,
+    defendant_details: defendantDetails(c),
     ref: c.trial_id.toUpperCase(),
     title: `${sub} · ${c.location_label}`,
     date_label: date,
@@ -60,7 +79,6 @@ export function toHistoricalCase(c: AreaCase, samePlace = 0): HistoricalCase {
     timeline,
     street_key: c.street_key,
     location_label: c.location_label,
-    testimonies: c.testimony_excerpt ? [{ speaker: "From the trial record", text: c.testimony_excerpt }] : [],
   };
 }
 

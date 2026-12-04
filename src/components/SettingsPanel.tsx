@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Map as MapIcon,
   Navigation,
-  Scale,
   RotateCcw,
   ShieldAlert,
 } from "lucide-react";
@@ -71,8 +70,7 @@ function Row({
 const SOURCES = [
   { name: "Old Bailey Online", licence: "CC BY-NC 4.0", href: "https://www.oldbaileyonline.org" },
   { name: "police.uk", licence: "Open Government Licence", href: "https://data.police.uk" },
-  { name: "Wikipedia & Wikidata", licence: "CC BY-SA / CC0", href: "https://www.wikidata.org" },
-  { name: "Find Case Law", licence: "The National Archives", href: "https://caselaw.nationalarchives.gov.uk" },
+  { name: "National Library of Scotland maps", licence: "CC BY", href: "https://maps.nls.uk" },
 ];
 
 /** M8 · Settings. */
@@ -87,11 +85,9 @@ export function SettingsPanel({ value, onChange }: Props) {
       <Card className="mt-2">
         <Row icon={<Building2 className="h-5 w-5" />} title="Historic cases" sub="Old Bailey, 1674–1913"
           right={<Switch on={value.historic} onChange={() => toggle("historic")} label="Historic cases" />} />
-        <Row icon={<Scale className="h-5 w-5" />} title="Recent concluded cases" sub="Court judgments & Wikidata"
-          right={<Switch on={value.recent} onChange={() => toggle("recent")} label="Recent concluded cases" />} />
         <Row icon={<BarChart3 className="h-5 w-5" />} title="Area statistics" sub="police.uk, rounded counts"
           right={<Switch on={value.stats} onChange={() => toggle("stats")} label="Area statistics" />} />
-        <Row icon={<MapIcon className="h-5 w-5" />} title="Historic map overlay" sub="Rocque's map of London, 1746"
+        <Row icon={<MapIcon className="h-5 w-5" />} title="Historic map overlay" sub="OS London town plan, 1893–1896 (National Library of Scotland)"
           right={<Switch on={value.overlay} onChange={() => toggle("overlay")} label="Historic map overlay" />} />
       </Card>
 

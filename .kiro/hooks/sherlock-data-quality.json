@@ -1,0 +1,59 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "validate-case-and-trial-records",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(scripts/.*\\.ts|src/app/api/.*\\.ts|src/lib/server/.*\\.ts)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A data file was saved ({{filePath}}). Check the changed code against .kiro/steering/tone-and-data-rules.md and report each break with the rule and the line: (1) every case or trial record has a non-empty verdict; (2) every row carries source_url, licence and attribution_text; (3) no person's name on any record from a year at or after namesBeforeYear() in src/lib/hundred-year-rule.ts (do not add a 'concluded' exception: no source proves a recent case concluded); (4) no defendant name unless the verdict is guilty; (5) recent data (police.uk, Datastore, outcomes, IMD) stays aggregate only, with no names and no individual case records. Say 'no rule broken' if all hold. Do not edit files unless asked."
+      }
+    },
+    {
+      "name": "etl-unit-tests",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)scripts/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "yarn test:etl 2>&1 | tail -40"
+      }
+    },
+    {
+      "name": "schema-guard",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)scripts/lib/db\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "scripts/lib/db.ts was saved. Confirm, citing lines: SCHEMA_VERSION was bumped if any table or view changed; every generated table and view is in the openDb drop list; no existing CHECK was loosened or removed (compare with git diff); scripts/load-dynamo.ts, src/lib/area-types.ts and the API routes in src/app/api match the new columns. List anything that doesn't."
+      }
+    },
+    {
+      "name": "ingest-report-review",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|/)data/reports/.*\\.json$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new ingest report was written ({{filePath}}). Compare it with the previous report of the same source in data/reports/ and flag, in plain words: a reject rate up by more than 1 point; missing or stub months; unknown categories or outcome values; unowned crimes over 1% of a month; join rates under 99.9%; a failed parity check; gaps between police.uk and the London Datastore in the cross-check. Say 'nothing to flag' if none apply."
+      }
+    },
+    {
+      "name": "licence-and-attribution-guard",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)scripts/ingest-[^/]*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "An ingest script was saved ({{filePath}}). Confirm that its source's licence and attribution text are written on every row it publishes, and that the source is listed with that licence in README.md and docs/architecture.md. The licences differ: Old Bailey CC BY-NC 4.0, Digital Panopticon CC BY 4.0, London Datastore OGL v2, police.uk / ONS / GOV.UK OGL v3. Report any mismatch."
+      }
+    },
+    {
+      "name": "two-tone-guard",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)src/components/.*\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "A component was saved ({{filePath}}). If it renders recent, LSOA, outcome or IMD data, check it uses the plain recent tone only: no casebook styling (serif titles, crimson, mono case-file labels), no atmospheric copy, no scores or rankings of areas or victims, and IMD shown only as plain context such as 'decile 2 of 10, where 1 is most deprived'. Report the lines that break this."
+      }
+    }
+  ]
+}

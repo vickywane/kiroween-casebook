@@ -2,68 +2,43 @@
 
 ## Goal
 
-Pre-process Old Bailey XML data and police.uk CSV data into a local SQLite database at build time.
+Build `data/sherlock.db` (SQLite) from public sources, then load it into DynamoDB with `scripts/load-dynamo.ts`. The app reads only DynamoDB, through API routes.
 
-## Inputs
+Every ingest has three stages: **raw** (exact downloaded bytes under `data/raw/<source>/` with a `.meta.json` sidecar holding `request`, `retrieved_at`, `sha256`), **published** (one transaction into `data/sherlock.db`) and **report** (`data/reports/<source>-<timestamp>.json` plus an `ingest_runs` row, with counts in, counts out and every reject by reason). `--offline` rebuilds from raw only. Transforms are pure modules with tests in `scripts/**/*.test.ts` (`yarn test:etl`), using committed fixtures and no network.
 
-- Old Bailey Online XML dump (CC BY-NC 4.0, non-commercial, credit required) from https://figshare.shef.ac.uk/articles/dataset/Old_Bailey_Online_XML_Data/4775434
-- police.uk street-level crime CSV from https://data.police.uk/data/
+The schema is `scripts/lib/db.ts`. Bumping `SCHEMA_VERSION` drops and rebuilds every generated table; data rules are repeated there as `CHECK` constraints.
 
-## Output
+## Sources and tables
 
-A SQLite database at `data/sherlock.db` with two tables:
-
-### `historical_cases`
-
-| column | type | notes |
-|---|---|---|
-| id | TEXT PRIMARY KEY | Old Bailey trial reference |
-| year | INTEGER | trial year |
-| offence_category | TEXT | e.g. "theft", "murder" |
-| verdict | TEXT | REQUIRED, never null |
-| defendant_name | TEXT | null if year >= (current_year - 100) |
-| victim_name | TEXT | null if year >= (current_year - 100) |
-| location_raw | TEXT | as recorded in the transcript |
-| lat | REAL | geocoded |
-| lon | REAL | geocoded |
-| geocode_confidence | TEXT | "exact" / "street" / "area" |
-| summary | TEXT | AI-generated plain-English summary |
-| source_url | TEXT | REQUIRED |
-| testimony_excerpt | TEXT | verbatim witness statement excerpt |
+| Command | Input | Tables | Licence |
+|---|---|---|---|
+| `yarn ingest:police` | police.uk monthly archive (`/data/archive/latest.zip`), street CSVs of `metropolitan`, `city-of-london`, `btp`; API for neighbourhoods, boundaries and crime categories | `recent_area_counts` | OGL v3.0 |
+| `yarn ingest:datastore` | London Datastore `recorded_crime_summary`, LSOA files | `datastore_resources`, `recent_lsoa_counts` (view `recent_lsoa_counts_full`) | OGL v2.0 |
+| `yarn ingest:context` | LSOA 2021 boundaries (Datastore), ONS wards Dec 2024, IMD 2025 File 7 | `lsoa_context`, `boundary_files`; files `public/data/lsoa-2021.topo.json`, `public/data/wards-2024.topo.json` | OGL v2.0 / v3.0 |
+| `yarn ingest:oldbailey` | Old Bailey Online XML 7.2 (figshare 4775434) | `historical_cases`, `historical_trials` | CC BY-NC 4.0 |
+| `yarn ingest:petitions` | Digital Panopticon judges' reports (figshare 5712118) | `historical_petitions` | CC BY 4.0 |
 
 ### `recent_area_counts`
 
-Implemented in `scripts/ingest-police.ts` (schema in `scripts/lib/db.ts`).
+One row per (force, neighbourhood, street point, month, category) and per (force, neighbourhood, month, category). Columns: `id`, `level` (`street` / `neighbourhood`), `category` (police.uk slug), `month`, `lat`, `lon`, `location_name`, `count` (≥ 1), `force`, `neighbourhood`, provenance columns, the outcome groups `outcome_no_suspect`, `outcome_under_investigation`, `outcome_unable_to_prosecute`, `outcome_charged`, `outcome_out_of_court`, `outcome_other_organisation`, `outcome_unavailable`, `outcome_none` (they add up to `count`; anti-social behaviour is all `none`) and `outcome_as_of` (the release month). Street rows add up to neighbourhood totals.
 
-| column | type | notes |
-|---|---|---|
-| id | TEXT PRIMARY KEY | `policeuk:<level>:<month>:<force>:<street or neighbourhood id>:<category>` |
-| level | TEXT | `street` or `neighbourhood` |
-| category | TEXT | police.uk category slug |
-| month | TEXT | YYYY-MM |
-| lat | REAL | police.uk approximate point (street) or boundary centroid (neighbourhood) |
-| lon | REAL | as above |
-| location_name | TEXT | e.g. "On or near Queen Street", or the neighbourhood name |
-| count | INTEGER | number of crimes, always >= 1. Enforced by a CHECK constraint |
-| force | TEXT | police.uk force id, e.g. `city-of-london`; `btp` for British Transport Police |
-| neighbourhood | TEXT | police.uk neighbourhood id used as the query area |
-| source, source_url, source_query | TEXT | provenance: where the row came from and the exact request |
-| licence, attribution_text | TEXT | shown in the UI's source row |
-| retrieved_at | TEXT | when the raw response was downloaded |
-| upstream_version | TEXT | `sha256:` of the raw response |
-| transform_version | TEXT | git SHA of the ETL code |
+### `historical_cases` and `historical_trials`
+
+One case row per Old Bailey charge that could be placed on the map, and one trial row per trial with its full proceedings (`transcript_json`, `people_json`, `places_json`). Case columns include `verdict` (required), `defendant_name` (only for a guilty verdict), `location_raw`, `lat`, `lon`, `geocode_confidence` (`exact` / `street` / `area`), `geocode_source` (`policeuk` / `nominatim` / `text`), `summary` (the indictment wording, not AI) and `source_url` (required). There is no testimony excerpt and no AI summary.
+
+### `recent_lsoa_counts`
+
+Non-zero cells only (a missing cell in a covered month is 0): `lsoa_code`, `month`, `major_category`, `minor_category`, `minor_category_normalised`, `series_break`, `count`, `resource_id`. Provenance per file is in `datastore_resources`.
+
+### `historical_petitions`
+
+Every column of `dp_jrc_20171218.csv` in full, plus `trial_id` (nullable), `match_method`, `match_note` and provenance. `source_url` is the National Archives Discovery record.
 
 ## Rules
 
-- Any record with `year >= (current_year - 100)` must have `defendant_name = null` and `victim_name = null` unless it also has `concluded = true` and a non-null `source_url`.
-- `verdict` must never be null in `historical_cases`.
-- Street rows in a neighbourhood must add up to its total.
-- Each crime is counted in the neighbourhood whose boundary contains its point, so ingesting some neighbourhoods gives the same rows as a full run.
-- Every row in `historical_cases` must have a non-null `source_url`.
-
-## Tasks
-
-1. Write a Node.js script `scripts/ingest-oldbailey.ts` that parses Old Bailey XML and writes to `historical_cases`.
-2. ~~Write a Node.js script `scripts/ingest-police.ts` that reads police.uk CSV and writes to `recent_area_counts`.~~ Done, using the police.uk API with neighbourhood boundaries instead of the CSV download (`yarn ingest:police`). City of London Police only so far.
-3. Write a Node.js script `scripts/geocode-historical.ts` that calls Nominatim to resolve `location_raw` to `lat`/`lon`.
-4. Add `npm run ingest` to `package.json` that runs all three in order. (`yarn ingest` exists and currently runs the police.uk step only.)
+- Every case or trial has a non-empty `verdict` and `source_url`; every published row has `licence` and `attribution_text`.
+- Names only on records older than 100 years (`src/lib/hundred-year-rule.ts`). No "concluded recent case" exception in code.
+- A person found not guilty is never named as a defendant.
+- Recent data is aggregate only: no names, no individual records. Stop-and-search is not ingested.
+- Unknown categories, outcome wordings or columns fail the run; nothing is guessed.
+- Join rates between LSOA sources must be at least 99.9%.

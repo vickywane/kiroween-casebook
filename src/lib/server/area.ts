@@ -1,7 +1,7 @@
 import "server-only";
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
-import type { AreaCase, AreaResponse, AreaStreet, AreaTotal, CompareResponse } from "@/lib/area-types";
+import type { AreaCase, AreaResponse, AreaStreet, AreaTotal, CompareResponse, TrialResponse } from "@/lib/area-types";
 
 /**
  * Server-side DynamoDB access. Credentials come from CASEBOOK_AWS_* on
@@ -68,12 +68,7 @@ async function queryAll(input: ConstructorParameters<typeof QueryCommand>[0]) {
 const CASE_CAP = 120;
 const CONFIDENCE_RANK: Record<string, number> = { exact: 0, street: 1, area: 2 };
 
-function cut(s: string, max: number): string {
-  if (s.length <= max) return s;
-  const slice = s.slice(0, max);
-  const end = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("? "));
-  return end > max * 0.4 ? slice.slice(0, end + 1) : `${slice.replace(/\s+\S*$/, "")}…`;
-}
+const opt = (v: unknown): string | null => (v ? String(v) : null);
 
 function toCase(i: Record<string, unknown>): AreaCase {
   return {
@@ -84,11 +79,21 @@ function toCase(i: Record<string, unknown>): AreaCase {
     offence_category: String(i.offence_category),
     offence_group: String(i.offence_group),
     offence_sub: String(i.offence_sub),
+    offence_text: String(i.offence_text ?? ""),
+    case_name: String(i.case_name ?? i.trial_id),
+    crime_date: opt(i.crime_date),
     verdict: String(i.verdict),
     verdict_category: String(i.verdict_category),
-    punishment: i.punishment ? String(i.punishment) : null,
-    defendant_name: i.defendant_name ? String(i.defendant_name) : null,
-    victim_name: i.victim_name ? String(i.victim_name) : null,
+    verdict_subcategory: opt(i.verdict_subcategory),
+    verdict_text: String(i.verdict_text ?? i.verdict),
+    punishment: opt(i.punishment),
+    punishment_category: opt(i.punishment_category),
+    punishment_subcategory: opt(i.punishment_subcategory),
+    defendant_name: opt(i.defendant_name),
+    defendant_gender: opt(i.defendant_gender),
+    defendant_age: opt(i.defendant_age),
+    defendant_occupation: opt(i.defendant_occupation),
+    victim_name: opt(i.victim_name),
     location_raw: String(i.location_raw),
     location_label: String(i.location_label),
     street_key: String(i.street_key),
@@ -96,8 +101,7 @@ function toCase(i: Record<string, unknown>): AreaCase {
     lon: Number(i.lon),
     geocode_confidence: String(i.geocode_confidence) as AreaCase["geocode_confidence"],
     geocode_source: String(i.geocode_source) as AreaCase["geocode_source"],
-    summary: cut(String(i.summary), 280),
-    testimony_excerpt: cut(String(i.testimony_excerpt ?? ""), 400),
+    summary: String(i.summary),
     is_violent: Number(i.is_violent) === 1,
     source_url: String(i.source_url),
     licence: String(i.licence),
@@ -118,6 +122,40 @@ async function getCases(cell: string): Promise<{ cases: AreaCase[]; total: numbe
       a.id.localeCompare(b.id),
   );
   return { cases: all.slice(0, CASE_CAP), total: all.length };
+}
+
+/**
+ * The full proceedings of one trial: the META item plus every transcript part,
+ * rejoined in order. Null when the trial is not in this build.
+ */
+export async function getTrial(trialId: string): Promise<TrialResponse | null> {
+  const items = await queryAll({
+    TableName: TABLE,
+    KeyConditionExpression: "PK = :pk",
+    ExpressionAttributeValues: { ":pk": `TRIAL#${trialId}` },
+  });
+  const meta = items.find((i) => i.SK === "META");
+  if (!meta) return null;
+  const parts = items
+    .filter((i) => String(i.SK).startsWith("PART#"))
+    .sort((a, b) => String(a.SK).localeCompare(String(b.SK)));
+  if (parts.length !== Number(meta.parts)) {
+    throw new Error(`${trialId}: read ${parts.length} transcript parts, expected ${meta.parts}`);
+  }
+  const paragraphs = parts.map((p) => String(p.text)).join("").split("\n\n");
+  return {
+    trial_id: String(meta.trial_id),
+    date: String(meta.date),
+    year: Number(meta.year),
+    case_name: String(meta.case_name),
+    paragraphs,
+    people: JSON.parse(String(meta.people)),
+    places: JSON.parse(String(meta.places)),
+    word_count: Number(meta.word_count),
+    source_url: String(meta.source_url),
+    licence: String(meta.licence),
+    petitions: meta.petitions ? JSON.parse(String(meta.petitions)) : [],
+  };
 }
 
 /** Compare figures for one street: trials by decade beside police.uk counts. */
