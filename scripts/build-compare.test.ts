@@ -46,3 +46,17 @@ test("a street with too few street-level trials and no police data gets no page"
   const out = buildCompare([oc(1700, "Theft", "quiet lane"), oc(1701, "Theft", "quiet lane")], []);
   assert.equal(out.length, 0);
 });
+
+test("a street of the same name far away is not counted as this street", () => {
+  const cases = [...Array(5)].map(() => oc(1780, "Theft", "high street"));
+  const s = buildCompare(cases, [pol("robbery", 2, "On or near High Street"), pol("robbery", 7, "On or near High Street", 51.40, -0.30)])[0];
+  assert.equal(s.street.new_total, 2);
+});
+
+test("now counts only the latest 12 months of police data", () => {
+  const cases = [...Array(5)].map(() => oc(1780, "Theft"));
+  const rows = [...Array(14)].map((_, i) => ({ ...pol("robbery", 1), month: `2025-${String(i + 1).padStart(2, "0")}`.replace("2025-13", "2026-01").replace("2025-14", "2026-02") }));
+  const s = buildCompare(cases, rows)[0];
+  assert.equal(s.months.length, 12);
+  assert.equal(s.street.new_total, 12);
+});

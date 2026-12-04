@@ -23,7 +23,7 @@ These rules come from [`.kiro/steering/tone-and-data-rules.md`](.kiro/steering/t
 - **Every case shows its verdict.** A person found not guilty is never shown as the person who did it.
 - **Every pin cites its source** and says how sure the location match is: exact place, street, or area.
 - **100-year rule.** Names are shown only for cases more than 100 years old. Old Bailey data ends in 1913.
-- **Content notes** appear on violent cases. Sexual offences, infanticide, concealing a birth and abortion trials are left out of the published data.
+- **Content notes** appear on violent cases.
 
 ## How Kiro was used
 
@@ -74,11 +74,17 @@ Then open http://localhost:3000.
 ### Rebuild the data
 
 ```bash
-yarn ingest:police        # police.uk, City of London Police, last 12 months
-yarn ingest:oldbailey     # Old Bailey XML → historical_cases (see the script header for the input files)
-yarn load:dynamo --create # load the build into a new DynamoDB table
+yarn ingest:police        # police.uk bulk archive: Met, City and BTP, last 36 months, with outcomes
+yarn ingest:datastore     # London Datastore: Met crime by LSOA and month, 2010 onwards
+yarn ingest:context       # LSOA 2021 and ward boundaries (public/data), IMD 2025
+yarn ingest:oldbailey     # Old Bailey XML → historical_cases, historical_trials (needs ingest:police first)
+yarn ingest:petitions     # Digital Panopticon judges' reports, linked to trials (needs ingest:oldbailey)
+yarn load:dynamo --dry-run # build and check every DynamoDB item
 yarn test:etl             # ETL tests
+yarn check:upstream       # read-only: is there a newer release of any source?
 ```
+
+Every ingest also runs with `--offline` to rebuild from `data/raw` only. Big runs need more memory: `NODE_OPTIONS=--max-old-space-size=7000 yarn ingest:oldbailey`.
 
 `data/` is generated and ignored by git.
 
@@ -89,7 +95,12 @@ The code in this repository is under the [MIT License](LICENSE). The data keeps 
 | Source | Licence |
 |---|---|
 | [Old Bailey Proceedings Online](https://www.oldbaileyonline.org/), 1674–1913, XML edition ([figshare 4775434](https://figshare.shef.ac.uk/articles/dataset/Old_Bailey_Online_XML_Data/4775434)) | CC BY-NC 4.0: non-commercial use only, credit required |
-| [police.uk](https://data.police.uk/) street-level crime | Open Government Licence v3.0 |
+| [police.uk](https://data.police.uk/) street-level crime and outcomes (monthly archive) | Open Government Licence v3.0 |
+| [London Datastore](https://data.london.gov.uk/dataset/recorded_crime_summary): MPS Recorded Crime, Geographic Breakdown | Open Government Licence v2.0 |
+| [London Datastore](https://data.london.gov.uk/dataset/statistical-gis-boundary-files-london): LSOA 2021 boundaries | Open Government Licence v2.0. Contains National Statistics and OS data © Crown copyright |
+| [ONS](https://geoportal.statistics.gov.uk/): Wards (December 2024) boundaries | Open Government Licence v3.0. Contains OS data © Crown copyright |
+| [English indices of deprivation 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025) (MHCLG) | Open Government Licence v3.0 |
+| [Digital Panopticon](https://doi.org/10.15131/shef.data.5712118.v1): Judges' Reports on Criminals convicted at the Old Bailey, 1784–1827 | CC BY 4.0. Original records: The National Archives, HO 47 |
 | Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, tiles by [Stadia Maps](https://stadiamaps.com/) | ODbL / Stadia terms |
 | Geocoding by [Nominatim](https://nominatim.org/) | ODbL |
 

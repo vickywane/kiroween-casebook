@@ -5100,5 +5100,1839 @@
   "confidence": "street",
   "label": "White's Row",
   "kind": "highway/residential"
+ },
+ "Camberwell, London": {
+  "lat": 51.4745706,
+  "lon": -0.0925416,
+  "confidence": "area",
+  "label": "Camberwell",
+  "kind": "place/suburb"
+ },
+ "Greenwich, London": {
+  "lat": 51.4820845,
+  "lon": -0.0045417,
+  "confidence": "area",
+  "label": "Greenwich",
+  "kind": "place/town"
+ },
+ "St. Mary, Newington, London": {
+  "lat": 51.5608242,
+  "lon": -0.0845309,
+  "confidence": "exact",
+  "label": "St. Mary's New Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. George the Martyr, Southwark, London": {
+  "lat": 51.5012808,
+  "lon": -0.0926306,
+  "confidence": "exact",
+  "label": "St George the Martyr",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Mary, Lambeth, London": {
+  "lat": 51.4933109,
+  "lon": -0.1091041,
+  "confidence": "exact",
+  "label": "St Mary's Gardens",
+  "kind": "leisure/garden"
+ },
+ "St. Mary Matfelon, London": null,
+ "St. Paul, Deptford, London": {
+  "lat": 51.4796225,
+  "lon": -0.024417,
+  "confidence": "exact",
+  "label": "The Parish Church of St Paul, Deptford",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Dunstan, Stebonheath, London": null,
+ "Lewisham, London": {
+  "lat": 51.4624292,
+  "lon": -0.0101787,
+  "confidence": "area",
+  "label": "Lewisham",
+  "kind": "place/town"
+ },
+ "St. George's, Hanover square, London": {
+  "lat": 51.5144288,
+  "lon": -0.1443852,
+  "confidence": "exact",
+  "label": "St George's House",
+  "kind": "building/yes"
+ },
+ "Bermondsey, London": {
+  "lat": 51.4970125,
+  "lon": -0.063268,
+  "confidence": "area",
+  "label": "Bermondsey",
+  "kind": "place/suburb"
+ },
+ "St. George's, Bloomsbury, London": {
+  "lat": 51.5177011,
+  "lon": -0.1247299,
+  "confidence": "exact",
+  "label": "St George's Bloomsbury",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Olave, Southwark, London": {
+  "lat": 51.4948624,
+  "lon": -0.0872599,
+  "confidence": "exact",
+  "label": "St Saviour's and St Olave's Church of England School",
+  "kind": "amenity/school"
+ },
+ "Clapham, London": {
+  "lat": 51.4614469,
+  "lon": -0.138627,
+  "confidence": "area",
+  "label": "Clapham",
+  "kind": "place/suburb"
+ },
+ "St. Mary Newington, London": {
+  "lat": 51.489004,
+  "lon": -0.1045285,
+  "confidence": "exact",
+  "label": "St. Mary, Newington",
+  "kind": "amenity/place_of_worship"
+ },
+ "Charlton, London": {
+  "lat": 51.4826053,
+  "lon": 0.0365359,
+  "confidence": "area",
+  "label": "Charlton",
+  "kind": "place/suburb"
+ },
+ "St. George Hanover square, London": {
+  "lat": 51.5144288,
+  "lon": -0.1443852,
+  "confidence": "exact",
+  "label": "St George's House",
+  "kind": "building/yes"
+ },
+ "Chingford, London": {
+  "lat": 51.630887,
+  "lon": 0.0039962,
+  "confidence": "area",
+  "label": "Chingford",
+  "kind": "place/suburb"
+ },
+ "St. Saviour's, Southwark, London": {
+  "lat": 51.4948624,
+  "lon": -0.0872599,
+  "confidence": "exact",
+  "label": "St Saviour's and St Olave's Church of England School",
+  "kind": "amenity/school"
+ },
+ "St. John, Southwark, London": {
+  "lat": 51.5021085,
+  "lon": -0.0785992,
+  "confidence": "exact",
+  "label": "St. John's Churchyard",
+  "kind": "leisure/park"
+ },
+ "St. John, Wapping, London": {
+  "lat": 51.5079711,
+  "lon": -0.075952,
+  "confidence": "exact",
+  "label": "St John the Evangelist",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Botolph Without, London": {
+  "lat": 51.5145583,
+  "lon": -0.0743654,
+  "confidence": "exact",
+  "label": "City of London",
+  "kind": "tourism/artwork"
+ },
+ "St. Luke, Middlesex, London": null,
+ "St. Olave, Hart street, London": {
+  "lat": 51.510934,
+  "lon": -0.079441,
+  "confidence": "exact",
+  "label": "St Olave Hart Street",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Nicholas, London": {
+  "lat": 51.4858981,
+  "lon": -0.2504868,
+  "confidence": "exact",
+  "label": "Chiswick Parish Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Bennet Paul's Wharf, London": null,
+ "St. Martin, Ludgate, London": {
+  "lat": 51.514089,
+  "lon": -0.1019424,
+  "confidence": "exact",
+  "label": "The Church Of St Martin Within Ludgate",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Giles, Camberwell, London": {
+  "lat": 51.4746686,
+  "lon": -0.0848361,
+  "confidence": "area",
+  "label": "St. Giles",
+  "kind": "boundary/political"
+ },
+ "St. James's Clerkenwell, London": {
+  "lat": 51.5235711,
+  "lon": -0.1056105,
+  "confidence": "exact",
+  "label": "St. James's Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Ann's, Westminster, London": {
+  "lat": 51.5345708,
+  "lon": -0.1719932,
+  "confidence": "street",
+  "label": "St. Ann's Terrace",
+  "kind": "highway/residential"
+ },
+ "St. Mary le Strand, London": {
+  "lat": 51.5121912,
+  "lon": -0.116841,
+  "confidence": "exact",
+  "label": "St Mary le Strand",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. John, Hampstead, London": {
+  "lat": 51.5558836,
+  "lon": -0.1697238,
+  "confidence": "exact",
+  "label": "Saint John's Downshire Hill",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Gregory, London": {
+  "lat": 51.5112286,
+  "lon": -0.1378818,
+  "confidence": "exact",
+  "label": "Our Lady of The Assumption and Saint Gregory",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Leonard, Shore, London": null,
+ "St. Mary Abbott's, London": null,
+ "Streatham, London": {
+  "lat": 51.429769,
+  "lon": -0.1311105,
+  "confidence": "area",
+  "label": "Streatham",
+  "kind": "place/suburb"
+ },
+ "Stepny, London": null,
+ "Southwark, London": {
+  "lat": 51.505653,
+  "lon": -0.0995649,
+  "confidence": "area",
+  "label": "Southwark",
+  "kind": "place/suburb"
+ },
+ "Shoreditch church, London": {
+  "lat": 51.5268566,
+  "lon": -0.077216,
+  "confidence": "exact",
+  "label": "Saint Leonard",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Michael, Cornhill, London": null,
+ "Oxford buildings, London": null,
+ "Greenford, London": {
+  "lat": 51.5421177,
+  "lon": -0.3447996,
+  "confidence": "exact",
+  "label": "Greenford",
+  "kind": "railway/station"
+ },
+ "Layton, London": {
+  "lat": 51.4858328,
+  "lon": -0.290095,
+  "confidence": "exact",
+  "label": "Kew Green Preparatory School",
+  "kind": "amenity/school"
+ },
+ "St. Dunstan's, Stepney, London": {
+  "lat": 51.5168487,
+  "lon": -0.0416657,
+  "confidence": "exact",
+  "label": "St Dunstan's",
+  "kind": "amenity/place_of_worship"
+ },
+ "Buckeridge street, London": null,
+ "Paternoster row, Spitalfields, London": null,
+ "Russell square, London": {
+  "lat": 51.5230529,
+  "lon": -0.1242529,
+  "confidence": "exact",
+  "label": "Russell Square",
+  "kind": "railway/station"
+ },
+ "South Audley street, London": {
+  "lat": 51.5091858,
+  "lon": -0.1512808,
+  "confidence": "street",
+  "label": "South Audley Street",
+  "kind": "highway/residential"
+ },
+ "Bacon street, London": {
+  "lat": 51.5240652,
+  "lon": -0.0707214,
+  "confidence": "street",
+  "label": "Bacon Street",
+  "kind": "highway/unclassified"
+ },
+ "St. Mary, Stoke Newington, London": {
+  "lat": 51.5608242,
+  "lon": -0.0845309,
+  "confidence": "exact",
+  "label": "St. Mary's New Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "Goodge street, London": {
+  "lat": 51.5205978,
+  "lon": -0.1343573,
+  "confidence": "exact",
+  "label": "Goodge Street",
+  "kind": "railway/station"
+ },
+ "Wilson street, Finsbury, London": null,
+ "Great Titchfield street, London": {
+  "lat": 51.5183568,
+  "lon": -0.1404975,
+  "confidence": "street",
+  "label": "Great Titchfield Street",
+  "kind": "highway/unclassified"
+ },
+ "Judd street, London": {
+  "lat": 51.5265858,
+  "lon": -0.1240002,
+  "confidence": "street",
+  "label": "Judd Street",
+  "kind": "highway/secondary"
+ },
+ "Arundel street, Strand, London": null,
+ "Chapel street, Edgware road, London": null,
+ "Bainbridge street, London": {
+  "lat": 51.5169071,
+  "lon": -0.1288227,
+  "confidence": "street",
+  "label": "Bainbridge Street",
+  "kind": "highway/unclassified"
+ },
+ "Strutton ground, London": {
+  "lat": 51.4976886,
+  "lon": -0.1339555,
+  "confidence": "street",
+  "label": "Strutton Ground",
+  "kind": "highway/residential"
+ },
+ "King's place, Commercial road, London": null,
+ "Bath street, London": {
+  "lat": 51.527498,
+  "lon": -0.0913717,
+  "confidence": "street",
+  "label": "Bath Street",
+  "kind": "highway/secondary"
+ },
+ "Torrington square, London": {
+  "lat": 51.5223295,
+  "lon": -0.1300938,
+  "confidence": "area",
+  "label": "Torrington Square",
+  "kind": "place/square"
+ },
+ "Quadrant, Regent street, London": {
+  "lat": 51.5097366,
+  "lon": -0.1353395,
+  "confidence": "exact",
+  "label": "The Quadrant",
+  "kind": "amenity/food_court"
+ },
+ "Cowcross street, London": {
+  "lat": 51.5201398,
+  "lon": -0.1030715,
+  "confidence": "street",
+  "label": "Cowcross Street",
+  "kind": "highway/unclassified"
+ },
+ "St. Mary axe, London": {
+  "lat": 51.5140577,
+  "lon": -0.0811224,
+  "confidence": "exact",
+  "label": "St Mary Axe",
+  "kind": "historic/memorial"
+ },
+ "Bagnigge wells road, London": null,
+ "Milton street, London": {
+  "lat": 51.520254,
+  "lon": -0.0908189,
+  "confidence": "street",
+  "label": "Milton Street",
+  "kind": "highway/unclassified"
+ },
+ "Crown yard, Regent street, London": null,
+ "Cornhil, London": null,
+ "Stepney Parish, London": {
+  "lat": 51.5168487,
+  "lon": -0.0416657,
+  "confidence": "exact",
+  "label": "St Dunstan's",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Pancras Church, London": {
+  "lat": 51.527219,
+  "lon": -0.1299574,
+  "confidence": "exact",
+  "label": "St Pancras Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Mary Hill, London": {
+  "lat": 51.5101223,
+  "lon": -0.0837079,
+  "confidence": "exact",
+  "label": "St Mary-at-Hill",
+  "kind": "amenity/place_of_worship"
+ },
+ "Pater noster row, London": null,
+ "Chancery Lane, London": {
+  "lat": 51.5181738,
+  "lon": -0.1117642,
+  "confidence": "exact",
+  "label": "Chancery Lane",
+  "kind": "railway/station"
+ },
+ "Oxendon street, London": {
+  "lat": 51.5099189,
+  "lon": -0.1319467,
+  "confidence": "street",
+  "label": "Oxendon Street",
+  "kind": "highway/residential"
+ },
+ "Chelsey, London": null,
+ "Exeter street, London": {
+  "lat": 51.5111745,
+  "lon": -0.1214385,
+  "confidence": "street",
+  "label": "Exeter Street",
+  "kind": "highway/residential"
+ },
+ "Little Minories, London": null,
+ "Westminster Hall, London": {
+  "lat": 51.4999197,
+  "lon": -0.1253619,
+  "confidence": "exact",
+  "label": "Westminster Hall",
+  "kind": "historic/building"
+ },
+ "Hungerford market, London": null,
+ "Hamstead, London": {
+  "lat": 51.5543883,
+  "lon": -0.1644521,
+  "confidence": "exact",
+  "label": "Hamstead Supermarket & Off License",
+  "kind": "shop/convenience"
+ },
+ "Fresh Wharf, London": {
+  "lat": 51.5323117,
+  "lon": 0.072985,
+  "confidence": "exact",
+  "label": "Fresh Wharf",
+  "kind": "landuse/residential"
+ },
+ "Newgate Street, London": {
+  "lat": 51.6215887,
+  "lon": 0.0164475,
+  "confidence": "street",
+  "label": "Newgate Street",
+  "kind": "highway/track"
+ },
+ "Shadwell Dock, London": {
+  "lat": 51.5083463,
+  "lon": -0.0525567,
+  "confidence": "exact",
+  "label": "Shadwell Basin",
+  "kind": "waterway/dock"
+ },
+ "St. Ann's Lane, London": {
+  "lat": 51.4971943,
+  "lon": -0.1314033,
+  "confidence": "street",
+  "label": "St. Ann's Lane",
+  "kind": "highway/footway"
+ },
+ "Haggerstone, London": null,
+ "Hatton Garden, London": {
+  "lat": 51.5214238,
+  "lon": -0.1087564,
+  "confidence": "street",
+  "label": "Hatton Garden",
+  "kind": "highway/secondary"
+ },
+ "Wilsdon, London": null,
+ "St. Bartholomew's Hospital, London": {
+  "lat": 51.5175315,
+  "lon": -0.0998302,
+  "confidence": "exact",
+  "label": "St Bartholomew's Hospital",
+  "kind": "amenity/hospital"
+ },
+ "Brownlow street, London": {
+  "lat": 51.5186275,
+  "lon": -0.1149074,
+  "confidence": "street",
+  "label": "Brownlow Street",
+  "kind": "highway/unclassified"
+ },
+ "Baldwin's Gardens, London": null,
+ "Golden Ball in St. John Street, London": null,
+ "Shoreditch Church, London": {
+  "lat": 51.5268566,
+  "lon": -0.077216,
+  "confidence": "exact",
+  "label": "Saint Leonard",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Magnus the Martyr, London": {
+  "lat": 51.5093346,
+  "lon": -0.086208,
+  "confidence": "exact",
+  "label": "St Magnus the Martyr",
+  "kind": "amenity/place_of_worship"
+ },
+ "Kingsland Road, London": {
+  "lat": 51.5367962,
+  "lon": -0.0768543,
+  "confidence": "street",
+  "label": "Kingsland Road",
+  "kind": "highway/trunk"
+ },
+ "St. Dunstan in the East, London": {
+  "lat": 51.5096776,
+  "lon": -0.0824956,
+  "confidence": "exact",
+  "label": "St Dunstan in the East",
+  "kind": "historic/ruins"
+ },
+ "Southall, London": {
+  "lat": 51.5111461,
+  "lon": -0.3755169,
+  "confidence": "area",
+  "label": "Southall",
+  "kind": "place/town"
+ },
+ "Holborn Bridge, London": null,
+ "George Inn, London": {
+  "lat": 51.5041902,
+  "lon": -0.0899937,
+  "confidence": "exact",
+  "label": "George Inn",
+  "kind": "amenity/pub"
+ },
+ "Russel street, Covent garden, London": null,
+ "Putney, London": {
+  "lat": 51.4625314,
+  "lon": -0.2163018,
+  "confidence": "area",
+  "label": "Putney",
+  "kind": "place/suburb"
+ },
+ "St. John's, Wapping, London": {
+  "lat": 51.5079711,
+  "lon": -0.075952,
+  "confidence": "exact",
+  "label": "St John the Evangelist",
+  "kind": "amenity/place_of_worship"
+ },
+ "Rose street, London": {
+  "lat": 51.5118972,
+  "lon": -0.1260998,
+  "confidence": "street",
+  "label": "Rose Street",
+  "kind": "highway/pedestrian"
+ },
+ "Catharine, or Bridges street, London": null,
+ "St. James's market, London": {
+  "lat": 51.5093839,
+  "lon": -0.1330173,
+  "confidence": "street",
+  "label": "St James's Market",
+  "kind": "highway/residential"
+ },
+ "Portugal street, London": {
+  "lat": 51.5143662,
+  "lon": -0.117291,
+  "confidence": "street",
+  "label": "Portugal Street",
+  "kind": "highway/unclassified"
+ },
+ "Duke's place, London": {
+  "lat": 51.5145853,
+  "lon": -0.0785882,
+  "confidence": "street",
+  "label": "Duke's Place",
+  "kind": "highway/bus_stop"
+ },
+ "Hampton wick, London": {
+  "lat": 51.4144519,
+  "lon": -0.3126743,
+  "confidence": "area",
+  "label": "Hampton Wick",
+  "kind": "place/suburb"
+ },
+ "Smart's Key, London": null,
+ "Red lion street, London": {
+  "lat": 51.4594971,
+  "lon": -0.3062029,
+  "confidence": "street",
+  "label": "Red Lion Street",
+  "kind": "highway/primary"
+ },
+ "Little St. Andrew street, London": null,
+ "Maynard street, St. Giles's, London": null,
+ "Crooked lane, London": {
+  "lat": 51.5932444,
+  "lon": -0.2081316,
+  "confidence": "street",
+  "label": "Crooked Usage",
+  "kind": "highway/bus_stop"
+ },
+ "Queen street, Golden square, London": null,
+ "Dover street, London": {
+  "lat": 51.5066244,
+  "lon": -0.1429437,
+  "confidence": "exact",
+  "label": "Green Park",
+  "kind": "railway/station"
+ },
+ "Plough court, Fetter lane, London": null,
+ "Ashford, London": {
+  "lat": 51.6508094,
+  "lon": -0.2213499,
+  "confidence": "exact",
+  "label": "Ashford",
+  "kind": "building/yes"
+ },
+ "Widegate alley, Bishopsgate street, London": null,
+ "Great George street, Westminster, London": {
+  "lat": 51.5010112,
+  "lon": -0.1262381,
+  "confidence": "street",
+  "label": "Great George Street",
+  "kind": "highway/primary"
+ },
+ "North Audley street, London": {
+  "lat": 51.5128665,
+  "lon": -0.1533359,
+  "confidence": "street",
+  "label": "North Audley Street",
+  "kind": "highway/tertiary"
+ },
+ "Bow road, London": {
+  "lat": 51.5268535,
+  "lon": -0.024789,
+  "confidence": "exact",
+  "label": "Bow Road",
+  "kind": "railway/station"
+ },
+ "Ratcliffe cross, London": {
+  "lat": 51.5127042,
+  "lon": -0.0429956,
+  "confidence": "street",
+  "label": "Ratcliffe Cross Street",
+  "kind": "highway/residential"
+ },
+ "St. George's church, London": {
+  "lat": 51.6738038,
+  "lon": -0.0391296,
+  "confidence": "exact",
+  "label": "St George's Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "Little Wild street, London": null,
+ "Chelsea common, London": {
+  "lat": 51.4887911,
+  "lon": -0.1731889,
+  "confidence": "exact",
+  "label": "Chelsea Common",
+  "kind": "leisure/garden"
+ },
+ "king's road, Chelsea, London": {
+  "lat": 51.4886382,
+  "lon": -0.1659171,
+  "confidence": "street",
+  "label": "King's Road",
+  "kind": "highway/primary"
+ },
+ "Bartholomew lane, London": {
+  "lat": 51.514285,
+  "lon": -0.0875436,
+  "confidence": "street",
+  "label": "Bartholomew Lane",
+  "kind": "highway/unclassified"
+ },
+ "Guildhall yard, London": {
+  "lat": 51.5155424,
+  "lon": -0.0922313,
+  "confidence": "street",
+  "label": "Guildhall Yard",
+  "kind": "highway/pedestrian"
+ },
+ "Hare street, Bethnal green, London": null,
+ "Naked Boy Court in the Strand, London": null,
+ "Ball's Pond, London": {
+  "lat": 51.5467026,
+  "lon": -0.0864651,
+  "confidence": "street",
+  "label": "Ball's Pond Place",
+  "kind": "highway/service"
+ },
+ "Raven row, Spitalfields, London": null,
+ "Clarges street, Piccadilly, London": null,
+ "King street, Drury lane, London": null,
+ "Henrietta street, London": {
+  "lat": 51.5110764,
+  "lon": -0.1237582,
+  "confidence": "street",
+  "label": "Henrietta Street",
+  "kind": "highway/pedestrian"
+ },
+ "York street, Covent garden, London": {
+  "lat": 51.508091,
+  "lon": -0.1360837,
+  "confidence": "street",
+  "label": "Duke of York Street",
+  "kind": "highway/residential"
+ },
+ "Whitechapel market, London": {
+  "lat": 51.5191128,
+  "lon": -0.0603695,
+  "confidence": "exact",
+  "label": "Whitechapel Road Market",
+  "kind": "amenity/marketplace"
+ },
+ "Kew bridge, London": {
+  "lat": 51.4870395,
+  "lon": -0.2874339,
+  "confidence": "exact",
+  "label": "Kew Bridge",
+  "kind": "man_made/bridge"
+ },
+ "Bagnigge Wells, London": null,
+ "Carnaby street, London": {
+  "lat": 51.5130102,
+  "lon": -0.1386688,
+  "confidence": "street",
+  "label": "Carnaby Street",
+  "kind": "highway/pedestrian"
+ },
+ "London street, London": {
+  "lat": 51.5154131,
+  "lon": -0.174132,
+  "confidence": "street",
+  "label": "London Street",
+  "kind": "highway/tertiary"
+ },
+ "Five Fields, Chelsea, London": {
+  "lat": 51.4917193,
+  "lon": -0.1612992,
+  "confidence": "exact",
+  "label": "The Five Fields",
+  "kind": "amenity/restaurant"
+ },
+ "West end, London": {
+  "lat": 51.5128988,
+  "lon": -0.1255974,
+  "confidence": "area",
+  "label": "West End",
+  "kind": "place/locality"
+ },
+ "Mortimer street, Cavendish square, London": null,
+ "Covent Garden market, London": {
+  "lat": 51.5119791,
+  "lon": -0.1227413,
+  "confidence": "exact",
+  "label": "Covent Garden Market",
+  "kind": "tourism/attraction"
+ },
+ "Gutter lane, Cheapside, London": null,
+ "St. John's square, Clerkenwell, London": {
+  "lat": 51.5228008,
+  "lon": -0.1039999,
+  "confidence": "street",
+  "label": "St John's Square",
+  "kind": "highway/unclassified"
+ },
+ "Edgeware, London": {
+  "lat": 51.5199628,
+  "lon": -0.1698121,
+  "confidence": "exact",
+  "label": "Edgeware Road Station",
+  "kind": "amenity/bicycle_rental"
+ },
+ "Brick lane, Whitechapel, London": {
+  "lat": 51.5205201,
+  "lon": -0.0718651,
+  "confidence": "street",
+  "label": "Brick Lane",
+  "kind": "highway/secondary"
+ },
+ "Honey lane market, London": null,
+ "Warwick street, Golden square, London": null,
+ "Middlesex court, Drury lane, London": null,
+ "Wapping High street, London": {
+  "lat": 51.5043575,
+  "lon": -0.0660561,
+  "confidence": "street",
+  "label": "Wapping High Street",
+  "kind": "highway/unclassified"
+ },
+ "Adam street, Adelphi, London": null,
+ "Berkeley square, London": {
+  "lat": 51.5096416,
+  "lon": -0.1458122,
+  "confidence": "exact",
+  "label": "Berkeley Square",
+  "kind": "leisure/park"
+ },
+ "Russell street, Covent garden, London": {
+  "lat": 51.5122904,
+  "lon": -0.122045,
+  "confidence": "street",
+  "label": "Russell Street",
+  "kind": "highway/pedestrian"
+ },
+ "Whitcombe street, London": null,
+ "Blue Anchor yard, London": {
+  "lat": 51.5099951,
+  "lon": -0.0698765,
+  "confidence": "street",
+  "label": "Blue Anchor Yard",
+  "kind": "highway/residential"
+ },
+ "Mary le bone street, London": null,
+ "George street, Grosvenor square, London": null,
+ "Enfield wash, London": {
+  "lat": 51.6676487,
+  "lon": -0.0415139,
+  "confidence": "area",
+  "label": "Enfield Wash",
+  "kind": "place/quarter"
+ },
+ "Brook street, Ratcliff, London": null,
+ "Parliament street, Westminster, London": {
+  "lat": 51.5022092,
+  "lon": -0.125995,
+  "confidence": "street",
+  "label": "Parliament Street",
+  "kind": "highway/primary"
+ },
+ "Angel court, Throgmorton street, London": null,
+ "Theobald's road, London": {
+  "lat": 51.5211956,
+  "lon": -0.1144754,
+  "confidence": "street",
+  "label": "Theobalds Road",
+  "kind": "highway/primary"
+ },
+ "Brydges street, London": null,
+ "Newcastle street, Strand, London": null,
+ "Philpot lane, London": {
+  "lat": 51.5111722,
+  "lon": -0.0840469,
+  "confidence": "street",
+  "label": "Philpot Lane",
+  "kind": "highway/unclassified"
+ },
+ "Islington green, London": {
+  "lat": 51.536069,
+  "lon": -0.1031745,
+  "confidence": "exact",
+  "label": "Islington Green",
+  "kind": "leisure/park"
+ },
+ "Margaret street, London": {
+  "lat": 51.5170893,
+  "lon": -0.1388695,
+  "confidence": "street",
+  "label": "Margaret Street",
+  "kind": "highway/unclassified"
+ },
+ "Pye street, London": {
+  "lat": 51.4970893,
+  "lon": -0.1328583,
+  "confidence": "exact",
+  "label": "Old Pye Street Estate",
+  "kind": "landuse/residential"
+ },
+ "Doctors' Commons, London": {
+  "lat": 51.5121304,
+  "lon": -0.099896,
+  "confidence": "exact",
+  "label": "Site of Doctors' Commons. Demolished 1867",
+  "kind": "historic/memorial"
+ },
+ "Hadley, Middlesex, London": null,
+ "Little Eastcheap, London": null,
+ "Coppice row, London": {
+  "lat": 51.6137071,
+  "lon": 0.1153259,
+  "confidence": "street",
+  "label": "Coppice Path",
+  "kind": "highway/bus_stop"
+ },
+ "Clare street, London": {
+  "lat": 51.5308906,
+  "lon": -0.0571222,
+  "confidence": "street",
+  "label": "Clare Street",
+  "kind": "highway/unclassified"
+ },
+ "Tavistock square, London": {
+  "lat": 51.5250611,
+  "lon": -0.1290448,
+  "confidence": "exact",
+  "label": "Tavistock Square",
+  "kind": "leisure/park"
+ },
+ "Tottenham street, London": {
+  "lat": 51.5207564,
+  "lon": -0.1347678,
+  "confidence": "street",
+  "label": "Tottenham Street",
+  "kind": "highway/residential"
+ },
+ "Sisters hoy, London": null,
+ "Brunswick street, Hackney road, London": null,
+ "Woodford, London": {
+  "lat": 51.6068074,
+  "lon": 0.0340219,
+  "confidence": "exact",
+  "label": "Woodford",
+  "kind": "railway/station"
+ },
+ "High street, Wapping, London": {
+  "lat": 51.5218924,
+  "lon": -0.0782244,
+  "confidence": "street",
+  "label": "Shoreditch High Street",
+  "kind": "highway/primary"
+ },
+ "Paradise row, Chelsea, London": null,
+ "Swan yard, London": {
+  "lat": 51.5455704,
+  "lon": -0.1039601,
+  "confidence": "street",
+  "label": "Swan Yard",
+  "kind": "highway/unclassified"
+ },
+ "Hart street, Bloomsbury, London": null,
+ "Brook Green Fair, London": null,
+ "Collingwood street, London": {
+  "lat": 51.5239417,
+  "lon": -0.0583653,
+  "confidence": "street",
+  "label": "Collingwood Street",
+  "kind": "highway/residential"
+ },
+ "Bell alley, London": {
+  "lat": 51.4869917,
+  "lon": -0.2830149,
+  "confidence": "street",
+  "label": "Bell Alley",
+  "kind": "highway/footway"
+ },
+ "Petticoat lane, Whitechapel, London": {
+  "lat": 51.5167811,
+  "lon": -0.0749006,
+  "confidence": "exact",
+  "label": "Wentworth Street Market",
+  "kind": "amenity/marketplace"
+ },
+ "Vauxhall bridge, London": {
+  "lat": 51.4875132,
+  "lon": -0.1268176,
+  "confidence": "exact",
+  "label": "Vauxhall Bridge",
+  "kind": "man_made/bridge"
+ },
+ "St. Ann, Blackfriars, London": {
+  "lat": 51.5131547,
+  "lon": -0.1023987,
+  "confidence": "exact",
+  "label": "Churchyard of St. Ann Blackfriars",
+  "kind": "leisure/park"
+ },
+ "Upper Marylebone street, London": {
+  "lat": 51.5137565,
+  "lon": -0.1402702,
+  "confidence": "exact",
+  "label": "Liberty London",
+  "kind": "shop/department_store"
+ },
+ "St. John's, Clerkenwell, London": {
+  "lat": 51.522006,
+  "lon": -0.1025564,
+  "confidence": "exact",
+  "label": "Museum of the Order of St John",
+  "kind": "tourism/museum"
+ },
+ "Old Compton street, Soho, London": {
+  "lat": 51.5135222,
+  "lon": -0.1303803,
+  "confidence": "street",
+  "label": "Old Compton Street",
+  "kind": "highway/unclassified"
+ },
+ "Clipstone street, Marylebone, London": {
+  "lat": 51.5208505,
+  "lon": -0.142698,
+  "confidence": "street",
+  "label": "Clipstone Street",
+  "kind": "highway/unclassified"
+ },
+ "Dock street, London": {
+  "lat": 51.5095303,
+  "lon": -0.0679666,
+  "confidence": "street",
+  "label": "Dock Street",
+  "kind": "highway/primary"
+ },
+ "Skinner street, Somer's town, London": null,
+ "Blackmoor street, Clare market, London": null,
+ "Leader street, Chelsea, London": null,
+ "St. John's wood, London": {
+  "lat": 51.531726,
+  "lon": -0.1741901,
+  "confidence": "area",
+  "label": "St. John's Wood",
+  "kind": "place/suburb"
+ },
+ "St. Dunstan Stebonheath, alias Stepney, London": null,
+ "West India docks, London": {
+  "lat": 51.5013538,
+  "lon": -0.0105224,
+  "confidence": "exact",
+  "label": "West India Dock Entrance Lock",
+  "kind": "waterway/dock"
+ },
+ "King street, Snow hill, London": null,
+ "Gray's Inn lane road, London": null,
+ "Guildford, London": {
+  "lat": 51.5241154,
+  "lon": -0.1165432,
+  "confidence": "exact",
+  "label": "Guildford",
+  "kind": "tourism/hotel"
+ },
+ "St. Mary Abbotts, London": null,
+ "Upper Chapman street, London": null,
+ "Church street, St. Giles', London": {
+  "lat": 51.5153266,
+  "lon": -0.1262027,
+  "confidence": "exact",
+  "label": "Eglise-Suisse",
+  "kind": "amenity/place_of_worship"
+ },
+ "Earl street, Lisson grove, London": null,
+ "Eastbourne, London": {
+  "lat": 51.5149534,
+  "lon": -0.2628866,
+  "confidence": "street",
+  "label": "Eastbourne Avenue",
+  "kind": "highway/residential"
+ },
+ "St. Mary Matfellon, alias Whitechapel, London": null,
+ "Pitfield street, London": {
+  "lat": 51.5349821,
+  "lon": -0.0828818,
+  "confidence": "street",
+  "label": "Pitfield Street",
+  "kind": "highway/unclassified"
+ },
+ "Ruislip, London": {
+  "lat": 51.5714026,
+  "lon": -0.4213375,
+  "confidence": "exact",
+  "label": "Ruislip",
+  "kind": "railway/station"
+ },
+ "St. Matthew, Bethnal Green, London": {
+  "lat": 51.5251396,
+  "lon": -0.0671692,
+  "confidence": "exact",
+  "label": "Saint Matthew's Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Mary Magdalen, Bermondsey, London": {
+  "lat": 51.4983702,
+  "lon": -0.0808033,
+  "confidence": "exact",
+  "label": "St Mary Magdalen",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Saviour, Southwark, London": {
+  "lat": 51.5061288,
+  "lon": -0.0896246,
+  "confidence": "exact",
+  "label": "Southwark Cathedral",
+  "kind": "amenity/place_of_worship"
+ },
+ "St. Dunstan Stebonheath, London": null,
+ "Ivy Lane, London": {
+  "lat": 51.4651492,
+  "lon": -0.3806318,
+  "confidence": "street",
+  "label": "Ivy Lane",
+  "kind": "highway/residential"
+ },
+ "St. James's Market, London": {
+  "lat": 51.5091175,
+  "lon": -0.1332524,
+  "confidence": "street",
+  "label": "St James's Market",
+  "kind": "highway/pedestrian"
+ },
+ "Tower, London": {
+  "lat": 51.5238932,
+  "lon": -0.0713164,
+  "confidence": "exact",
+  "label": "Tower",
+  "kind": "shop/shoes"
+ },
+ "St. Dunstan's in the East, London": null,
+ "Darkin in Surry, London": null,
+ "Queenhith, London": null,
+ "Grays Inn lane, London": null,
+ "Gray's Inn Lane, London": null,
+ "St. Pauls Church Yard, London": null,
+ "St. Michael Cornhill, London": {
+  "lat": 51.5132768,
+  "lon": -0.0856279,
+  "confidence": "exact",
+  "label": "St Michael Cornhill War Memorial",
+  "kind": "historic/memorial"
+ },
+ "St. John Hackney, London": {
+  "lat": 51.5478166,
+  "lon": -0.0545036,
+  "confidence": "exact",
+  "label": "Tower of Church of St Augustine",
+  "kind": "man_made/tower"
+ },
+ "St. Botolphs Bishopsgate, London": null,
+ "St. Paul's Covent Garden, London": {
+  "lat": 51.5115563,
+  "lon": -0.1237151,
+  "confidence": "exact",
+  "label": "St Paul's Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "Lymehouse, London": null,
+ "Eling, London": null,
+ "Chatham, London": {
+  "lat": 51.4552523,
+  "lon": -0.1631909,
+  "confidence": "street",
+  "label": "Chatham Road",
+  "kind": "highway/residential"
+ },
+ "Short's Gardens, London": {
+  "lat": 51.5155379,
+  "lon": -0.1236128,
+  "confidence": "street",
+  "label": "Short's Gardens",
+  "kind": "highway/unclassified"
+ },
+ "Sunbury in Middlesex, London": null,
+ "Tyburn Road, London": {
+  "lat": 51.4865186,
+  "lon": -0.1309585,
+  "confidence": "exact",
+  "label": "Tyburn Thames",
+  "kind": "historic/memorial"
+ },
+ "Sutton street, Westminster, London": null,
+ "Edmunton, London": null,
+ "Tower Liberty, London": null,
+ "Newgate Market, London": null,
+ "Winsmore Hill beyond Hornsey, London": null,
+ "Bunhill Fields, London": {
+  "lat": 51.5235007,
+  "lon": -0.0887588,
+  "confidence": "exact",
+  "label": "Bunhill Fields",
+  "kind": "landuse/cemetery"
+ },
+ "Wild street, London": {
+  "lat": 51.5146415,
+  "lon": -0.1205292,
+  "confidence": "street",
+  "label": "Wild Street",
+  "kind": "highway/unclassified"
+ },
+ "Three Colt street at Limehouse, London": {
+  "lat": 51.5097822,
+  "lon": -0.0301755,
+  "confidence": "street",
+  "label": "Three Colt Street",
+  "kind": "highway/residential"
+ },
+ "Long Lane, London": {
+  "lat": 51.5010932,
+  "lon": -0.0921582,
+  "confidence": "street",
+  "label": "Long Lane",
+  "kind": "highway/primary"
+ },
+ "the Change, London": {
+  "lat": 51.5137012,
+  "lon": -0.1151029,
+  "confidence": "exact",
+  "label": "Grantham Research Institute on Climate Change and the Environment",
+  "kind": "office/research"
+ },
+ "Pied Bull near Bridewell, London": null,
+ "Bishopsgate Street, London": {
+  "lat": 51.5149327,
+  "lon": -0.0846415,
+  "confidence": "exact",
+  "label": "City of London Club",
+  "kind": "building/yes"
+ },
+ "Thames Street, London": {
+  "lat": 51.410121,
+  "lon": -0.3067916,
+  "confidence": "street",
+  "label": "Thames Street",
+  "kind": "highway/pedestrian"
+ },
+ "between the Mall and the Road about the first Bench near Whitehall, London": null,
+ "Bear street, London": {
+  "lat": 51.5109652,
+  "lon": -0.1289589,
+  "confidence": "street",
+  "label": "Bear Street",
+  "kind": "highway/pedestrian"
+ },
+ "Swan Alley, London": {
+  "lat": 51.516232,
+  "lon": -0.0884338,
+  "confidence": "street",
+  "label": "Great Swan Alley",
+  "kind": "highway/unclassified"
+ },
+ "Kilborn, London": null,
+ "Little Suffolk Street, London": {
+  "lat": 51.5087095,
+  "lon": -0.1315097,
+  "confidence": "exact",
+  "label": "Theatre Royal, Haymarket",
+  "kind": "building/yes"
+ },
+ "Old Street, London": {
+  "lat": 51.5256284,
+  "lon": -0.0876094,
+  "confidence": "exact",
+  "label": "Old Street",
+  "kind": "railway/station"
+ },
+ "St. James's Street, London": {
+  "lat": 51.5065344,
+  "lon": -0.1393091,
+  "confidence": "street",
+  "label": "St. James's Street",
+  "kind": "highway/primary"
+ },
+ "Bridges street, London": {
+  "lat": 51.4930032,
+  "lon": -0.2253459,
+  "confidence": "exact",
+  "label": "Bridges",
+  "kind": "shop/convenience"
+ },
+ "Isle of Dogs, London": {
+  "lat": 51.4978447,
+  "lon": -0.0168854,
+  "confidence": "area",
+  "label": "Isle of Dogs",
+  "kind": "place/suburb"
+ },
+ "Watling street and St. Paul's School in St. Paul's Church Yard, London": null,
+ "Ratcliff Cross, London": null,
+ "Bull and Gate in Holbourn, London": null,
+ "St. Mary le Bon, London": null,
+ "Ave Mary Lane, London": {
+  "lat": 51.5977665,
+  "lon": -0.2010153,
+  "confidence": "street",
+  "label": "St Mary's Avenue",
+  "kind": "highway/bus_stop"
+ },
+ "Northumberland House, Strand, London": null,
+ "Enfield chase, London": {
+  "lat": 51.6526384,
+  "lon": -0.0908639,
+  "confidence": "exact",
+  "label": "Enfield Chase",
+  "kind": "railway/station"
+ },
+ "Bow Creek, London": {
+  "lat": 51.5241407,
+  "lon": -0.007426,
+  "confidence": "exact",
+  "label": "Bow Creek",
+  "kind": "waterway/river"
+ },
+ "King's Road, London": {
+  "lat": 51.4909936,
+  "lon": -0.1609507,
+  "confidence": "street",
+  "label": "King's Road",
+  "kind": "highway/primary"
+ },
+ "Denmark Court, London": {
+  "lat": 51.3928213,
+  "lon": -0.1997949,
+  "confidence": "street",
+  "label": "Denmark Court",
+  "kind": "highway/residential"
+ },
+ "St. Butolph Bishopsgate, London": null,
+ "Black and White Court, Old Baily, London": null,
+ "Beggars bush, between Acton and Kensington, London": null,
+ "Carnaby Market, London": {
+  "lat": 51.5412155,
+  "lon": -0.1466992,
+  "confidence": "exact",
+  "label": "Carnaby",
+  "kind": "shop/clothes"
+ },
+ "Stamford Hill, London": {
+  "lat": 51.5707092,
+  "lon": -0.0690402,
+  "confidence": "area",
+  "label": "Stamford Hill",
+  "kind": "place/suburb"
+ },
+ "Princes Square in Ratcliff Highway, London": null,
+ "Tower of London, London": {
+  "lat": 51.508217,
+  "lon": -0.0761879,
+  "confidence": "exact",
+  "label": "Tower of London",
+  "kind": "historic/castle"
+ },
+ "from Clare market, and going home to Wemly Green, London": null,
+ "Catherine street, Strand, London": null,
+ "Oxford Market, London": {
+  "lat": 51.5164044,
+  "lon": -0.1404462,
+  "confidence": "exact",
+  "label": "The Oxford Market",
+  "kind": "amenity/bar"
+ },
+ "Exeter Change, London": null,
+ "Hand Court in High Holborn, London": null,
+ "George Alley, London": {
+  "lat": 51.5106041,
+  "lon": -0.0664232,
+  "confidence": "exact",
+  "label": "George Leybourne House",
+  "kind": "building/apartments"
+ },
+ "James's street, London": {
+  "lat": 51.5075395,
+  "lon": -0.1402218,
+  "confidence": "street",
+  "label": "St. James's Street",
+  "kind": "highway/primary"
+ },
+ "Sudbury, London": {
+  "lat": 51.5527579,
+  "lon": -0.3136576,
+  "confidence": "area",
+  "label": "Sudbury",
+  "kind": "place/suburb"
+ },
+ "Ralph's key, London": null,
+ "Thorp, London": {
+  "lat": 51.4863274,
+  "lon": -0.166678,
+  "confidence": "exact",
+  "label": "Bernard Thorp & Co",
+  "kind": "shop/fabric"
+ },
+ "Spring Gardens, London": {
+  "lat": 51.4874494,
+  "lon": -0.1208106,
+  "confidence": "exact",
+  "label": "Vauxhall Pleasure Gardens",
+  "kind": "leisure/park"
+ },
+ "Darkhouse lane, London": null,
+ "Marybone street, London": null,
+ "Ponder's end, London": null,
+ "Arlington street, London": {
+  "lat": 51.5071834,
+  "lon": -0.1410021,
+  "confidence": "street",
+  "label": "Arlington Street",
+  "kind": "highway/residential"
+ },
+ "High Holbourn, London": null,
+ "St. Luke's Head in Longacre, London": null,
+ "Ludgate Street, London": {
+  "lat": 51.5141693,
+  "lon": -0.1043874,
+  "confidence": "exact",
+  "label": "Ludgate Circus",
+  "kind": "junction/yes"
+ },
+ "Somerset street, London": {
+  "lat": 51.5135488,
+  "lon": -0.0742065,
+  "confidence": "street",
+  "label": "Little Somerset Street",
+  "kind": "highway/unclassified"
+ },
+ "Silver street, Golden square, London": null,
+ "Plough court, London": {
+  "lat": 51.5120001,
+  "lon": -0.086018,
+  "confidence": "street",
+  "label": "Plough Court",
+  "kind": "highway/footway"
+ },
+ "Mill bank, London": {
+  "lat": 51.5354584,
+  "lon": -0.0119059,
+  "confidence": "exact",
+  "label": "City Mill River Bridge",
+  "kind": "man_made/bridge"
+ },
+ "Queen street, Soho, London": {
+  "lat": 51.5108137,
+  "lon": -0.1353589,
+  "confidence": "exact",
+  "label": "The Queen's Head",
+  "kind": "amenity/pub"
+ },
+ "Kensington Gravel pits, London": null,
+ "Tower street, Seven Dials, London": {
+  "lat": 51.5135239,
+  "lon": -0.1281573,
+  "confidence": "street",
+  "label": "Tower Street",
+  "kind": "highway/unclassified"
+ },
+ "Cranbourn alley, London": {
+  "lat": 51.5110755,
+  "lon": -0.128779,
+  "confidence": "street",
+  "label": "Cranbourn Alley",
+  "kind": "highway/footway"
+ },
+ "Prince's street, Leicester fields, London": null,
+ "Westminster hall, London": {
+  "lat": 51.4999197,
+  "lon": -0.1253619,
+  "confidence": "exact",
+  "label": "Westminster Hall",
+  "kind": "historic/building"
+ },
+ "Pancras wash, London": null,
+ "Seven dials, London": {
+  "lat": 51.5137537,
+  "lon": -0.1269049,
+  "confidence": "exact",
+  "label": "Seven Dials",
+  "kind": "junction/roundabout"
+ },
+ "New River, London": {
+  "lat": 51.6833294,
+  "lon": -0.0550122,
+  "confidence": "exact",
+  "label": "New River",
+  "kind": "waterway/canal"
+ },
+ "Cross street, Hatton Garden, London": {
+  "lat": 51.5206032,
+  "lon": -0.1090008,
+  "confidence": "street",
+  "label": "St Cross Street",
+  "kind": "highway/unclassified"
+ },
+ "Great Earl street, London": null,
+ "Apollo court, London": {
+  "lat": 51.5081526,
+  "lon": -0.0682434,
+  "confidence": "exact",
+  "label": "Apollo Court",
+  "kind": "building/yes"
+ },
+ "Hyde park corner, London": {
+  "lat": 51.5027264,
+  "lon": -0.1543249,
+  "confidence": "exact",
+  "label": "Hyde Park Corner",
+  "kind": "railway/station"
+ },
+ "Bow church yard, London": null,
+ "White friars, London": {
+  "lat": 51.6294942,
+  "lon": -0.1982352,
+  "confidence": "exact",
+  "label": "White Friars",
+  "kind": "building/house"
+ },
+ "Middle row, London": {
+  "lat": 51.5255064,
+  "lon": -0.21178,
+  "confidence": "street",
+  "label": "Middle Row",
+  "kind": "highway/residential"
+ },
+ "Church street, Soho, London": {
+  "lat": 51.5124199,
+  "lon": -0.1321911,
+  "confidence": "exact",
+  "label": "St Anne's Church",
+  "kind": "amenity/place_of_worship"
+ },
+ "Red cow, Mile end, London": null,
+ "St. Peter's Hill, London": {
+  "lat": 51.5128632,
+  "lon": -0.0982432,
+  "confidence": "street",
+  "label": "Peter's Hill",
+  "kind": "highway/steps"
+ },
+ "Bow Common, London": {
+  "lat": 51.5175781,
+  "lon": -0.0294325,
+  "confidence": "exact",
+  "label": "St Paul's Bow Common",
+  "kind": "amenity/place_of_worship"
+ },
+ "High street, Marybone, London": null,
+ "Bethnall green, London": null,
+ "Gunnersbury Lane, London": {
+  "lat": 51.5010978,
+  "lon": -0.2848074,
+  "confidence": "street",
+  "label": "Gunnersbury Lane",
+  "kind": "highway/primary"
+ },
+ "Green Park, London": {
+  "lat": 51.5066244,
+  "lon": -0.1429437,
+  "confidence": "exact",
+  "label": "Green Park",
+  "kind": "railway/station"
+ },
+ "Coach and Horses in Spur street, Leicester fields, London": null,
+ "Cecil court, St. Martin's lane, London": null,
+ "Chandos street, Covent garden, London": null,
+ "Addle street, London": null,
+ "Church lane, King's Road, London": null,
+ "Hillindon heath, London": null,
+ "White Horse street, Stepney, London": null,
+ "Crown court, Grub street, London": null,
+ "Elbow lane, London": null,
+ "White Cross street, London": {
+  "lat": 51.503276,
+  "lon": -0.0950963,
+  "confidence": "exact",
+  "label": "White Cross Cottages",
+  "kind": "building/residential"
+ },
+ "Lewkner's lane, London": null,
+ "Mount street, London": {
+  "lat": 51.5098953,
+  "lon": -0.149294,
+  "confidence": "street",
+  "label": "Mount Street",
+  "kind": "highway/pedestrian"
+ },
+ "Union court, London": {
+  "lat": 51.4692412,
+  "lon": -0.1281222,
+  "confidence": "street",
+  "label": "Union Court",
+  "kind": "highway/service"
+ },
+ "Cumberland court, a little court at the upper end of Southampton buildings, London": null,
+ "Tothil fields, London": null,
+ "Snowhill, London": null,
+ "Crown street, Westminster, London": {
+  "lat": 51.5139755,
+  "lon": -0.1249853,
+  "confidence": "exact",
+  "label": "The Crown and Anchor",
+  "kind": "amenity/pub"
+ },
+ "Chapel street, London": {
+  "lat": 51.4999512,
+  "lon": -0.1508258,
+  "confidence": "street",
+  "label": "Chapel Street",
+  "kind": "highway/residential"
+ },
+ "Old Montague street, Whitechapel, London": {
+  "lat": 51.5184103,
+  "lon": -0.0665321,
+  "confidence": "street",
+  "label": "Old Montague Street",
+  "kind": "highway/unclassified"
+ },
+ "Chapel street, Westminster, London": {
+  "lat": 51.4999512,
+  "lon": -0.1508258,
+  "confidence": "street",
+  "label": "Chapel Street",
+  "kind": "highway/residential"
+ },
+ "Charlotte street, London": {
+  "lat": 51.520764,
+  "lon": -0.1371019,
+  "confidence": "street",
+  "label": "Charlotte Street",
+  "kind": "highway/residential"
+ },
+ "Pelham street, London": {
+  "lat": 51.4936522,
+  "lon": -0.1703728,
+  "confidence": "street",
+  "label": "Pelham Street",
+  "kind": "highway/tertiary"
+ },
+ "High street, London": {
+  "lat": 51.4882952,
+  "lon": -0.1231198,
+  "confidence": "street",
+  "label": "Albert Embankment",
+  "kind": "highway/primary"
+ },
+ "St. George's, London": {
+  "lat": 51.4350249,
+  "lon": -0.4008688,
+  "confidence": "exact",
+  "label": "St. George's",
+  "kind": "amenity/place_of_worship"
+ },
+ "Duke street, Bloomsbury, London": null,
+ "Custom house, London": {
+  "lat": 51.5098025,
+  "lon": 0.0272279,
+  "confidence": "exact",
+  "label": "Custom House",
+  "kind": "railway/station"
+ },
+ "Crown court, London": {
+  "lat": 51.513419,
+  "lon": -0.1209833,
+  "confidence": "exact",
+  "label": "Crown Court",
+  "kind": "amenity/place_of_worship"
+ },
+ "Merton, London": {
+  "lat": 51.4108699,
+  "lon": -0.1880971,
+  "confidence": "area",
+  "label": "London Borough of Merton",
+  "kind": "boundary/administrative"
+ },
+ "Cable street, Wellclose square, London": null,
+ "Tottenham High cross, London": {
+  "lat": 51.5890314,
+  "lon": -0.0702475,
+  "confidence": "exact",
+  "label": "Tottenham High Cross",
+  "kind": "historic/monument"
+ },
+ "Southampton street, Covent garden, London": {
+  "lat": 51.5108813,
+  "lon": -0.1219468,
+  "confidence": "street",
+  "label": "Southampton Street",
+  "kind": "highway/residential"
+ },
+ "Black horse in Kingsland road, London": null,
+ "Hyde street, London": {
+  "lat": 51.4804525,
+  "lon": -0.026856,
+  "confidence": "street",
+  "label": "Hyde Street",
+  "kind": "highway/residential"
+ },
+ "George street, Bethnal green, London": {
+  "lat": 51.5149026,
+  "lon": -0.0572876,
+  "confidence": "exact",
+  "label": "Holiday Inn London - Whitechapel",
+  "kind": "tourism/hotel"
+ },
+ "Silver street, Wood street, London": {
+  "lat": 51.5859607,
+  "lon": -0.0017661,
+  "confidence": "exact",
+  "label": "Silver One Recruitment",
+  "kind": "building/yes"
+ },
+ "Charles court, Strand, London": null,
+ "Winfield street, London": null,
+ "Shadwell High street, London": null,
+ "Gower street, Bedford square, London": null,
+ "Green street, Grosvenor square, London": null,
+ "Berwick street, Soho, London": {
+  "lat": 51.5133238,
+  "lon": -0.1346581,
+  "confidence": "street",
+  "label": "Berwick Street",
+  "kind": "highway/pedestrian"
+ },
+ "Penton street, London": {
+  "lat": 51.5325233,
+  "lon": -0.1113727,
+  "confidence": "street",
+  "label": "Penton Street",
+  "kind": "highway/tertiary"
+ },
+ "South street, Manchester square, London": null,
+ "Cross street, Islington, London": {
+  "lat": 51.5394723,
+  "lon": -0.1018251,
+  "confidence": "street",
+  "label": "Cross Street",
+  "kind": "highway/unclassified"
+ },
+ "Market lane, St. James's Market, London": null,
+ "Sun yard, Nightingale lane, London": null,
+ "Kensington Gardens, London": {
+  "lat": 51.5066463,
+  "lon": -0.1803888,
+  "confidence": "exact",
+  "label": "Kensington Gardens",
+  "kind": "leisure/park"
+ },
+ "Osborne street, Whitechapel, London": {
+  "lat": 51.5163665,
+  "lon": -0.0700685,
+  "confidence": "exact",
+  "label": "Osborne House",
+  "kind": "building/yes"
+ },
+ "Custom house quay, London": null,
+ "Broad court, London": {
+  "lat": 51.5139905,
+  "lon": -0.1221364,
+  "confidence": "street",
+  "label": "Broad Court",
+  "kind": "highway/pedestrian"
+ },
+ "Brunswick square, London": {
+  "lat": 51.5239204,
+  "lon": -0.121417,
+  "confidence": "street",
+  "label": "Brunswick Square",
+  "kind": "highway/unclassified"
+ },
+ "Cleveland street, Fitzroy square, London": null,
+ "the Cock, Angel alley, London": null,
+ "Bainbridge street, St. Giles's, London": null,
+ "Market street, London": {
+  "lat": 51.5314842,
+  "lon": 0.0625764,
+  "confidence": "street",
+  "label": "Market Street",
+  "kind": "highway/residential"
+ },
+ "Ironmonger row, London": {
+  "lat": 51.5268073,
+  "lon": -0.0944161,
+  "confidence": "street",
+  "label": "Ironmonger Row",
+  "kind": "highway/residential"
+ },
+ "Broad street, Ratcliff, London": null,
+ "James street, Manchester square, London": null,
+ "Crispin street, Spitalfields, London": {
+  "lat": 51.5186325,
+  "lon": -0.0763409,
+  "confidence": "street",
+  "label": "Crispin Street",
+  "kind": "highway/residential"
+ },
+ "Fitzroy square, London": {
+  "lat": 51.5229902,
+  "lon": -0.1395034,
+  "confidence": "street",
+  "label": "Fitzroy Square",
+  "kind": "highway/pedestrian"
+ },
+ "Russell court, Drury lane, London": null,
+ "Charles street, Middlesex Hospital, London": null,
+ "Hatton wall, London": {
+  "lat": 51.5214384,
+  "lon": -0.1093279,
+  "confidence": "street",
+  "label": "Hatton Wall",
+  "kind": "highway/unclassified"
+ },
+ "Angel alley, Bishopsgate street, London": null,
+ "White Horse alley, Cow cross, London": null,
+ "Little Queen street, London": {
+  "lat": 51.5071041,
+  "lon": -0.1468293,
+  "confidence": "exact",
+  "label": "Little House",
+  "kind": "club/members’_club"
+ },
+ "Vere street, London": {
+  "lat": 51.515045,
+  "lon": -0.1472967,
+  "confidence": "street",
+  "label": "Vere Street",
+  "kind": "highway/secondary"
+ },
+ "St. George's Hanover square, London": {
+  "lat": 51.5125757,
+  "lon": -0.1427868,
+  "confidence": "exact",
+  "label": "Saint George's Hanover Square",
+  "kind": "amenity/place_of_worship"
+ },
+ "Oxford Street, London": {
+  "lat": 51.5155992,
+  "lon": -0.1395362,
+  "confidence": "street",
+  "label": "Oxford Street",
+  "kind": "highway/primary"
+ },
+ "Great Coram street, London": null,
+ "Elbow lane, Shadwell, London": null,
+ "Montague place, London": {
+  "lat": 51.5202373,
+  "lon": -0.1284081,
+  "confidence": "street",
+  "label": "Montague Place",
+  "kind": "highway/secondary"
+ },
+ "Blue Anchor yard, Rosemary lane, London": null,
+ "Wentworth street, Whitechapel, London": {
+  "lat": 51.5167791,
+  "lon": -0.0749112,
+  "confidence": "street",
+  "label": "Wentworth Street",
+  "kind": "highway/residential"
+ },
+ "Plumber's row, City road, London": null,
+ "Baker street, Portman square, London": null,
+ "Gun public house, Shoreditch, London": null,
+ "Philip street, Kingsland road, London": null,
+ "New road, St. George's in the East, London": null,
+ "Hackney wick, London": {
+  "lat": 51.5434383,
+  "lon": -0.0241542,
+  "confidence": "exact",
+  "label": "Hackney Wick",
+  "kind": "railway/station"
  }
 }

@@ -66,6 +66,8 @@ async function send(method: "GET" | "POST", path: string, form?: Record<string, 
 export const policeApi = {
   crimeDates: () => send("GET", "/crimes-street-dates"),
   neighbourhoods: (force: string) => send("GET", `/${force}/neighbourhoods`),
+  /** {url, name} pairs: the CSV "Crime type" name and the API slug for one month. */
+  crimeCategories: (month: string) => send("GET", `/crime-categories?date=${month}`),
   boundary: (force: string, neighbourhood: string) => send("GET", `/${force}/${neighbourhood}/boundary`),
   /** All street-level crimes inside a polygon for one month. */
   crimesInPolygon: (poly: string, month: string) =>

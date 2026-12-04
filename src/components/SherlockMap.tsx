@@ -27,6 +27,7 @@ import { useAreaData } from "@/lib/useAreaData";
 import { cellsAround, cellsInBounds } from "@/lib/geohash";
 import { allCases, markerCases, toHistoricalCase } from "@/lib/historic";
 import { allStreets, countWithin, monthLabel, monthOf, onNearestStreet, toMarkers } from "@/lib/area-stats";
+import { HISTORICAL_MICROCOPY, mapTreatmentActive } from "@/lib/theme";
 import { OfflineScreen } from "./OfflineScreen";
 import { HistoricCaseCard } from "./CaseCard";
 import { HistoricPopup, RecentPopup } from "./MarkerPopup";
@@ -149,6 +150,41 @@ function addLandmarkLabels(map: maplibregl.Map) {
       "text-halo-blur": 1,
     },
   });
+}
+
+// ── NLS historical raster overlay ─────────────────────────────────────────────
+// Georeferenced National Library of Scotland tiles (EPSG:3857 XYZ). Override
+// the tileset with NEXT_PUBLIC_NLS_TILE_URL (e.g. a London town-plan layer).
+const NLS_SOURCE_ID = "nls-historic";
+const NLS_LAYER_ID = "nls-historic-layer";
+const NLS_TILE_URL =
+  process.env.NEXT_PUBLIC_NLS_TILE_URL ??
+  // OS London Town Plan, five feet to the mile, 1893-1896 (covers the City).
+  "https://mapseries-tilesets.s3.amazonaws.com/london_1890s/{z}/{x}/{y}.png";
+
+function addNlsOverlay(map: maplibregl.Map) {
+  if (map.getSource(NLS_SOURCE_ID)) return;
+  map.addSource(NLS_SOURCE_ID, {
+    type: "raster",
+    tiles: [NLS_TILE_URL],
+    tileSize: 256,
+    attribution: HISTORICAL_MICROCOPY.nlsCredit,
+  });
+  // Sit under the landmark labels so place names stay readable.
+  map.addLayer(
+    {
+      id: NLS_LAYER_ID,
+      type: "raster",
+      source: NLS_SOURCE_ID,
+      paint: { "raster-opacity": 0.7 },
+    },
+    map.getLayer("landmark_labels") ? "landmark_labels" : undefined,
+  );
+}
+
+function removeNlsOverlay(map: maplibregl.Map) {
+  if (map.getLayer(NLS_LAYER_ID)) map.removeLayer(NLS_LAYER_ID);
+  if (map.getSource(NLS_SOURCE_ID)) map.removeSource(NLS_SOURCE_ID);
 }
 
 // MapLibre zoom is 1 less than Leaflet zoom (tile convention difference)
@@ -355,7 +391,11 @@ export function SherlockMap({
       addLandmarkLabels(map);
       setLibreMap(map);
     });
-    map.on("error", (e) => console.error("[MapLibre]", e.error));
+    map.on("error", (e) => {
+      console.error("[MapLibre]", e.error);
+      // A missing NLS tile (outside the 1890s plan's coverage) is expected;
+      // keep the overlay, the base map shows through where there is no tile.
+    });
 
     return () => {
       map.remove();
@@ -511,6 +551,14 @@ export function SherlockMap({
   // Map marker layers (consumed by the unchanged map JSX below)
   const historicalOn = showHistoric;
   const recentOn = settings.stats;
+  const treatmentActive = mapTreatmentActive(historicalOn, recentOn);
+
+  // NLS overlay follows the map treatment; removed when the recent layer is on.
+  useEffect(() => {
+    if (!libreMap) return;
+    if (historicalOn && settings.overlay) addNlsOverlay(libreMap);
+    else removeNlsOverlay(libreMap);
+  }, [libreMap, historicalOn, settings.overlay]);
 
   const ref: [number, number] = userPos ?? FLEET_STREET;
   const outsideLondon = userPos !== null && !isInLondon(userPos);
@@ -713,6 +761,27 @@ export function SherlockMap({
           })}
         </MapContainer>
       </div>
+
+      {/* Historical map treatment: only while the historical layer is the sole layer in view */}
+      {treatmentActive && (
+        <>
+          <div
+            aria-hidden="true"
+            className="map-vignette pointer-events-none absolute inset-0"
+            style={{ zIndex: 2 }}
+          />
+        </>
+      )}
+      {historicalOn && settings.overlay && (
+        <>
+          <p
+            className="pointer-events-none absolute bottom-7 left-2 m-0 rounded-sm bg-white/80 px-1.5 py-0.5 text-[11px] text-neutral-800"
+            style={{ zIndex: 3 }}
+          >
+            {HISTORICAL_MICROCOPY.nlsCredit}
+          </p>
+        </>
+      )}
 
       {/* Transparent click-through overlay so MapLibre gets mouse events */}
       <style>{`

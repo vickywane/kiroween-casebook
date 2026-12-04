@@ -393,6 +393,10 @@ export const CATEGORY_SVG_PATHS: Record<string, string> = {
   coining: `<ellipse cx="12" cy="17" rx="6" ry="2"/><rect x="6" y="13" width="12" height="4" rx="1"/><ellipse cx="12" cy="13" rx="6" ry="2"/><line x1="10" y1="9" x2="14" y2="9"/><line x1="12" y1="7" x2="12" y2="11"/>`,
 };
 
+/** Fixed historical pin colours: amber fill, sepia-ink border (matches --theme-hist-ink). */
+export const HISTORICAL_PIN_BG = "#c9922a";
+export const HISTORICAL_PIN_BORDER = "#2a2117";
+
 /**
  * Build a Leaflet DivIcon HTML string for a given crime category.
  * The icon is a filled circle (historical amber or recent grey) with the
@@ -407,7 +411,7 @@ export function buildMapIconHtml(
     CATEGORY_SVG_PATHS[key] ??
     `<line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M6 6l-3 6a3 3 0 0 0 6 0L6 6z"/><path d="M18 6l-3 6a3 3 0 0 0 6 0L18 6z"/>`;
 
-  const bg = layer === "historical" ? "#c9922a" : "#6b7280";
+  const bg = layer === "historical" ? HISTORICAL_PIN_BG : "#6b7280";
   const fg = layer === "historical" ? "#1a1a1a" : "#ffffff";
   const shadow =
     layer === "historical"
@@ -421,7 +425,7 @@ export function buildMapIconHtml(
       background:${bg};
       display:flex;align-items:center;justify-content:center;
       box-shadow:${shadow};
-      border:2px solid ${layer === "historical" ? "#1a1a1a" : "#374151"};
+      border:2px solid ${layer === "historical" ? HISTORICAL_PIN_BORDER : "#374151"};
     ">
       <svg xmlns="http://www.w3.org/2000/svg"
         width="16" height="16" viewBox="0 0 24 24"

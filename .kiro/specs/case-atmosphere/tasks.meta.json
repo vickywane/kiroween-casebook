@@ -1,0 +1,244 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add Vitest, React Testing Library, jsdom and fast-check": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562240
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416565898
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416609389
+      }
+    ],
+    "2.1 Create `src/lib/theme.ts` and the shared 100-year predicate": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562273
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416611615
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416643977
+      }
+    ],
+    "3.1 Add `.theme-historical` variables and rules to `src/app/globals.css`": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562329
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416612205
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416643166
+      }
+    ],
+    "4.1 Create `src/components/HistoricThemeWrapper.tsx`": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562363
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416647246
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416671970
+      }
+    ],
+    "4.2 Add acquittal treatment to `VerdictBadge`": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562395
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416647313
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416672820
+      }
+    ],
+    "4.3 Confirm historical pin styling uses sepia/amber constants": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562428
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416647795
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416673347
+      }
+    ],
+    "4.4 Edit `HistoricCasePanel` to use the theme": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562464
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416675673
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416719214
+      }
+    ],
+    "4.5 Edit `HistoricPopup` in `src/components/MarkerPopup.tsx`": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562530
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416676252
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416718627
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562565
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416721160
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416739416
+      }
+    ],
+    "6.1 Derive `mapTreatmentActive` and render vignette and credit in `SherlockMap.tsx`": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562595
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416741566
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416777280
+      }
+    ],
+    "6.2 Add the NLS raster overlay and tile error handling": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562627
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416779571
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796417112812
+      }
+    ],
+    "7. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416562664
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796417115049
+      },
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796417131590
+      }
+    ],
+    "1. Set up test tooling": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416609441
+      }
+    ],
+    "3. Add the scoped historical theme CSS": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416643203
+      }
+    ],
+    "2. Implement pure theme helpers": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416644012
+      }
+    ],
+    "4. Apply the theme to historical case surfaces": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796416719256
+      }
+    ],
+    "6. Implement the historical map treatment": [
+      {
+        "executionId": "54c616e3-60a7-4c61-9b74-79f3ba2c5e29",
+        "chatSessionId": "sess_49eb73e0-0d45-4e80-a907-1e66d4a37ae5",
+        "timestamp": 1796417112845
+      }
+    ]
+  }
+}

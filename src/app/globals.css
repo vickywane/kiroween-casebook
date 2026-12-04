@@ -79,3 +79,43 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cb-skeleton { animation: none; }
 }
+
+/* Historical ("Casebook") theme: scoped, never leaks to recent content */
+.theme-historical {
+  --theme-hist-paper: #f4ecd8;
+  --theme-hist-ink: #2a2117;
+  --theme-hist-accent: var(--cb-gold);
+  --theme-hist-border: #c9b98f;
+  --theme-hist-muted: var(--cb-muted);
+  --theme-hist-font-serif: var(--font-playfair), Georgia, serif;
+
+  background: var(--theme-hist-paper);
+  color: var(--theme-hist-ink);
+}
+
+.theme-historical h1,
+.theme-historical h2,
+.theme-historical h3 {
+  font-family: var(--theme-hist-font-serif);
+}
+
+/* Static paper grain overlay: no animation */
+.theme-historical .theme-hist-grain {
+  background-image: url("/textures/paper-grain.png");
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Static map vignette; only the opacity fade on removal is animated */
+.map-vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(20, 14, 8, 0.45) 100%);
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-historical *,
+  .map-vignette {
+    transition: none !important;
+  }
+}

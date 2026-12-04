@@ -36,7 +36,11 @@ export interface CrimeBatch {
   request: string;
 }
 
-export interface AreaCountRow {
+import { emptyOutcomes, outcomeColumns, outcomeGroup, type OutcomeCounts, type OutcomeGroup } from "./outcomes";
+
+export interface AreaCountRow extends Record<`outcome_${OutcomeGroup}`, number> {
+  /** Release whose outcome states the counts reflect (YYYY-MM). Outcomes change between releases. */
+  outcome_as_of: string;
   id: string;
   level: "street" | "neighbourhood";
   category: string;
@@ -95,6 +99,8 @@ export function forceFor(crime: PoliceCrime, batchForce: string): string {
 export function aggregateMonth(
   batches: CrimeBatch[],
   transformVersion: string,
+  /** Latest month police.uk had published when the crimes were downloaded. */
+  outcomeAsOf: string = batches[0]?.month ?? "",
 ): { rows: AreaCountRow[]; rejects: Reject[]; crimesSeen: number; duplicates: number; outside: number; unowned: number } {
   if (batches.length === 0) return { rows: [], rejects: [], crimesSeen: 0, duplicates: 0, outside: 0, unowned: 0 };
   const month = batches[0].month;
@@ -108,7 +114,7 @@ export function aggregateMonth(
   let duplicates = 0;
   let outside = 0;
 
-  type Group = { count: number; lat: number; lon: number; name: string | null; batch: CrimeBatch; force: string; category: string; key: string };
+  type Group = { count: number; out: OutcomeCounts; lat: number; lon: number; name: string | null; batch: CrimeBatch; force: string; category: string; key: string };
   const street = new Map<string, Group>();
   const nbhd = new Map<string, Group>();
 
@@ -145,22 +151,23 @@ export function aggregateMonth(
       }
 
       const force = forceFor(crime, batch.force);
+      const outcome = outcomeGroup(crime.outcome_status?.category ?? "");
 
       const sKey = `${force}:${streetId}:${crime.category}`;
       const s = street.get(sKey);
-      if (s) s.count++;
+      if (s) { s.count++; s.out[outcome]++; }
       else
         street.set(sKey, {
-          count: 1, lat, lon, name: crime.location!.street.name ?? null, batch, force,
+          count: 1, out: { ...emptyOutcomes(), [outcome]: 1 }, lat, lon, name: crime.location!.street.name ?? null, batch, force,
           category: crime.category, key: `${force}:${streetId}`,
         });
 
       const nKey = `${force}:${batch.neighbourhood}:${crime.category}`;
       const n = nbhd.get(nKey);
-      if (n) n.count++;
+      if (n) { n.count++; n.out[outcome]++; }
       else
         nbhd.set(nKey, {
-          count: 1, lat: batch.centroid.lat, lon: batch.centroid.lon, name: batch.neighbourhoodName, batch, force,
+          count: 1, out: { ...emptyOutcomes(), [outcome]: 1 }, lat: batch.centroid.lat, lon: batch.centroid.lon, name: batch.neighbourhoodName, batch, force,
           category: crime.category, key: `${force}:${batch.neighbourhood}`,
         });
     }
@@ -201,6 +208,8 @@ export function aggregateMonth(
     retrieved_at: g.batch.retrievedAt,
     upstream_version: `sha256:${g.batch.sha256}`,
     transform_version: transformVersion,
+    outcome_as_of: outcomeAsOf,
+    ...outcomeColumns(g.out),
   });
 
   const rows = [

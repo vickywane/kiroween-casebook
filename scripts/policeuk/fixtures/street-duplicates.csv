@@ -1,0 +1,8 @@
+Crime ID,Month,Reported by,Falls within,Longitude,Latitude,Location,LSOA code,LSOA name,Crime type,Last outcome category,Context
+up1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Robbery,Status update unavailable,
+up1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Robbery,Suspect charged,
+up1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Robbery,Court result unavailable,
+keep1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Robbery,Investigation complete; no suspect identified,
+keep1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Robbery,Unable to prosecute suspect,
+two1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Shoplifting,Status update unavailable,
+two1,2026-09,City of London Police,City of London Police,-0.104000,51.513000,On or near Bride Lane,E01032740,City of London 001G,Violence and sexual offences,Status update unavailable,
