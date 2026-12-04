@@ -1,58 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sherlock (Casebook)
 
-## Design
+Casebook is a map of crime in the City of London, then and now. It puts trials from the Old Bailey Proceedings (1674–1913) on the streets where they happened, next to today's police.uk crime counts for the same streets.
 
-- Figma: [Sherlock design file](https://www.figma.com/design/ly8oJl6FNfD8nuGesz7dR4/Sherlock)
+**Live app:** https://feat-data-next15.d2wt4ovblqt590.amplifyapp.com/
 
-## Docs
+Built for the Kiroween 2026 hackathon (Resurrection category): it brings centuries-old court records back onto a modern map.
 
-### Architecture
+## What it does
 
-- [Data pipeline](docs/architecture.md): how source data is downloaded, checked, enriched and published to the app.
+- **Map of historic trials.** Each pin is an Old Bailey trial, placed from the street named in the transcript. Open a pin to see the charge, the verdict, the sentence, an extract from the trial record and a link to the original on Old Bailey Online.
+- **Today's counts for the same streets.** police.uk street-level crime counts for the City of London Police, shown as plain area totals. There are no individual recent cases and no names.
+- **Compare.** For one street, Old Bailey trials by decade beside the last year of police.uk counts, for the street itself and for one mile around it. The two sets count different things (trials then, recorded crimes now), and the app says so.
+- **Nearby list.** Old Bailey cases near you or near the map centre, within a distance you choose.
+- **Month filter.** Pick which month of police.uk counts the map shows.
+- **Installable.** It is a PWA, so it can be added to a phone's home screen.
 
-In short: the app never queries the upstream sources while someone is browsing. A pipeline on AWS (S3, Step Functions, ECS Fargate, EventBridge, Bedrock) downloads each source, enforces the data rules once, geocodes and summarises records, and publishes a read-only SQLite database. The Next.js API routes read only from that database, and every row keeps its source link, licence and retrieval date. The police.uk step runs locally today (`yarn ingest:police`, tests with `yarn test:etl`). The other sources and the AWS deployment are still planned, and the app still reads mock data.
+## Data rules
+
+These rules come from [`.kiro/steering/tone-and-data-rules.md`](.kiro/steering/tone-and-data-rules.md). The ETL enforces them when it loads the data.
+
+- **Two tones.** Historic cases get the casebook styling. Recent data is plain and factual, with no Halloween styling.
+- **Every case shows its verdict.** A person found not guilty is never shown as the person who did it.
+- **Every pin cites its source** and says how sure the location match is: exact place, street, or area.
+- **100-year rule.** Names are shown only for cases more than 100 years old. Old Bailey data ends in 1913.
+- **Content notes** appear on violent cases. Sexual offences, infanticide, concealing a birth and abortion trials are left out of the published data.
+
+## How Kiro was used
+
+- **Steering:** [`.kiro/steering/tone-and-data-rules.md`](.kiro/steering/tone-and-data-rules.md) sets the two-tone rule, the 100-year name rule and the verdict and source rules for every change.
+- **Specs:** [`.kiro/specs/data-ingestion.md`](.kiro/specs/data-ingestion.md) and [`.kiro/specs/map-and-ui.md`](.kiro/specs/map-and-ui.md) describe the ETL and the map UI.
+- **Hooks:** [`.kiro/hooks/validate-case-record.md`](.kiro/hooks/validate-case-record.md) checks case records against the verdict, source and 100-year rules.
+
+## How it works
+
+```
+Old Bailey XML ─┐
+                ├─ ETL scripts (scripts/) ─ SQLite build ─ DynamoDB table ─ Next.js API routes ─ map (PWA)
+police.uk API ──┘
+```
+
+- The app never calls the upstream sources while someone is browsing. The ETL downloads each source, applies the data rules once, places records on the map and builds a SQLite database.
+- `yarn load:dynamo` loads that build into a new DynamoDB table, one table per build. The app reads it through three API routes:
+  - `/api/area/[cell]`: Old Bailey cases and police.uk counts for one map square (geohash).
+  - `/api/compare/[street]`: the Compare figures for one street.
+  - `/api/build`: the current data build id, so clients drop squares cached from an older build.
+- Old Bailey place names are matched to locations with Nominatim (OpenStreetMap). The answers are cached in [`scripts/oldbailey/geocode-cache.json`](scripts/oldbailey/geocode-cache.json), so a rebuild needs no new lookups.
+
+More detail: [docs/architecture.md](docs/architecture.md). That document also covers the planned AWS pipeline, which is not built yet.
+
+## Run it locally
+
+Needs Node 22 or later and Yarn 4 (`corepack enable`).
+
+```bash
+yarn install
+```
+
+Create `.env.local`:
+
+| Variable | Purpose |
+|---|---|
+| `CASEBOOK_TABLE` | DynamoDB table to read, e.g. `casebook-v3` |
+| `CASEBOOK_AWS_REGION` | Region of that table (default `us-east-1`) |
+| `CASEBOOK_AWS_KEY_ID`, `CASEBOOK_AWS_SECRET` | Read-only AWS keys. Leave them out to use your local AWS profile |
+| `NEXT_PUBLIC_STADIA_API_KEY` | Stadia Maps key for the base map. Not needed on localhost; a deployed site needs it or the map is blank |
+
+```bash
+yarn dev
+```
+
+Then open http://localhost:3000.
+
+### Rebuild the data
+
+```bash
+yarn ingest:police        # police.uk, City of London Police, last 12 months
+yarn ingest:oldbailey     # Old Bailey XML → historical_cases (see the script header for the input files)
+yarn load:dynamo --create # load the build into a new DynamoDB table
+yarn test:etl             # ETL tests
+```
+
+`data/` is generated and ignored by git.
+
+## Licences and credits
+
+The code in this repository is under the [MIT License](LICENSE). The data keeps its own licence:
 
 | Source | Licence |
 |---|---|
-| police.uk street-level crime and outcomes | Open Government Licence v3.0 |
-| Old Bailey Proceedings, 1674–1913 | To confirm before commercial use (see the architecture doc) |
-| MoJ Outcomes by Offence | Open Government Licence v3.0 |
-| London Datastore: MPS recorded crime | Open Government Licence |
-| Find Case Law (metadata and on-demand links only) | Open Justice Licence v2.0 |
-| Wikidata | CC0 |
-| NLS historic map tiles | Free for non-commercial use, credit required |
+| [Old Bailey Proceedings Online](https://www.oldbaileyonline.org/), 1674–1913, XML edition ([figshare 4775434](https://figshare.shef.ac.uk/articles/dataset/Old_Bailey_Online_XML_Data/4775434)) | CC BY-NC 4.0: non-commercial use only, credit required |
+| [police.uk](https://data.police.uk/) street-level crime | Open Government Licence v3.0 |
+| Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, tiles by [Stadia Maps](https://stadiamaps.com/) | ODbL / Stadia terms |
+| Geocoding by [Nominatim](https://nominatim.org/) | ODbL |
 
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Because the Old Bailey data is CC BY-NC, Sherlock as a whole, with its data, is non-commercial.

@@ -7,7 +7,6 @@ import { MapContainer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import * as maplibregl from "maplibre-gl";
 import {
-  MOCK_RECENT_CASES,
   type HistoricalCase,
   type RecentAreaCount,
   type RecentConcludedCase,
@@ -544,10 +543,9 @@ export function SherlockMap({
   const historicNearby = loadedCases
     .map((c) => ({ c: toHistoricalCase(c), m: metresBetween(ref, [c.lat, c.lon]) }))
     .sort((a, b) => a.m - b.m);
-  const recentNearby = MOCK_RECENT_CASES.map((c) => ({
-    c,
-    m: metresBetween(ref, [c.lat, c.lon]),
-  })).sort((a, b) => a.m - b.m);
+  // No source of recent concluded cases is loaded yet (Find Case Law is
+  // planned), so this list stays empty rather than showing placeholder cases.
+  const recentNearby: { c: RecentConcludedCase; m: number }[] = [];
   const nearestM = Math.min(
     ...historicNearby.map((x) => x.m),
     ...recentNearby.map((x) => x.m),
