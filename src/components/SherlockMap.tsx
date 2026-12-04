@@ -816,6 +816,11 @@ export function SherlockMap({
         .cb-popup:not(.cb-popup--recent) .leaflet-popup-content-wrapper {
           border-top: 3px solid var(--cb-crimson);
         }
+        /* Historic card: the paper fills the whole card, tip included. */
+        .cb-popup:not(.cb-popup--recent) .leaflet-popup-content-wrapper,
+        .cb-popup:not(.cb-popup--recent) .leaflet-popup-tip {
+          background: #f4ecd8;
+        }
         .cb-popup .leaflet-popup-tip { box-shadow: none; }
         /* Below desktop the case sheet covers most of the map and the tapped
            point sits ~100-130 px from the top, so the card would be clipped.

@@ -28,8 +28,26 @@ function basis(c: AreaCase): string {
   return `“${c.location_raw}” is named in the transcript and matched to ${how} on OpenStreetMap (${c.location_label}). Streets can be renamed or moved since then.`;
 }
 
+/**
+ * Old Bailey punishments can carry editorial notes such as
+ * "[Tooll: Death. See summary.]". Keep only the punishment itself ("Death").
+ */
+export function cleanPunishment(p: string | null | undefined): string | undefined {
+  if (!p) return undefined;
+  const editorial = /^\s*\[.*\]\s*$/.test(p);
+  let s = p.replace(/[[\]]/g, "").replace(/see (the )?summary\.?/gi, "");
+  // Only bracketed editorial notes carry a "Note:" style prefix to drop.
+  if (editorial) s = s.replace(/^\s*[A-Za-z]+:\s*/, "");
+  s = s
+    .replace(/\s+/g, " ")
+    .replace(/[\s.;,]+$/, "")
+    .trim();
+  return s ? cap(s) : undefined;
+}
+
 function outcome(c: AreaCase): string {
-  return c.punishment ? `${c.verdict}. ${cap(c.punishment)}.` : `${c.verdict}.`;
+  const p = cleanPunishment(c.punishment);
+  return p ? `${c.verdict}. ${p}.` : `${c.verdict}.`;
 }
 
 /** "aged 23, labourer, male" from whatever the record gives. */
@@ -51,7 +69,7 @@ export function toHistoricalCase(c: AreaCase, samePlace = 0): HistoricalCase {
     ...(c.crime_date ? [{ date: c.crime_date, title: "Offence committed", detail: cap(c.offence_sub) }] : []),
     { date, title: "Tried at the Old Bailey" },
     { date, title: `Verdict: ${c.verdict.toLowerCase()}`, detail: verdictDetail },
-    ...(c.punishment ? [{ date, title: "Sentence", detail: cap(c.punishment) }] : []),
+    ...(cleanPunishment(c.punishment) ? [{ date, title: "Sentence", detail: cleanPunishment(c.punishment)! }] : []),
   ];
   return {
     id: c.id,
@@ -72,7 +90,10 @@ export function toHistoricalCase(c: AreaCase, samePlace = 0): HistoricalCase {
     verdict_text: c.verdict_text,
     defendant_details: defendantDetails(c),
     ref: c.trial_id.toUpperCase(),
-    title: `${sub} · ${c.location_label}`,
+    // Nominatim labels can be a modern building ("the Change" → a research
+    // institute), so titles use the street matched to police.uk or the
+    // place as the transcript names it.
+    title: `${sub} · ${c.geocode_source === "policeuk" ? c.location_label : cap(c.location_raw.replace(/-street\b/i, " Street"))}`,
     date_label: date,
     outcome: outcome(c),
     match_basis: basis(c),
